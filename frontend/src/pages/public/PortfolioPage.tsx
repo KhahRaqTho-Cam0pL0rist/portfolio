@@ -1,8 +1,7 @@
 import { useEffect, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { type PublicPortfolioPayload, type SectionKey } from '@/types/portfolio';
-import { apiClient } from '@/services/api-client';
-import { useDemoPortfolio } from '@/app/DemoContext';
+import { apiClient, ApiClientError } from '@/services/api-client';
 import { PublicLayout } from '@/layouts/public-layout/PublicLayout';
 import { type NavItem } from '@/layouts/public-layout/PublicHeader';
 import { HeroSection } from '@/features/profile/components/HeroSection';
@@ -13,7 +12,6 @@ import { ExperienceSection } from '@/features/experiences/components/ExperienceS
 import { EducationSection } from '@/features/educations/components/EducationSection';
 import { WorkflowSection } from '@/features/workflow/components/WorkflowSection';
 import { ContactSection } from '@/features/profile/components/ContactSection';
-import { DemoAppearanceBar } from '@/components/demo/DemoAppearanceBar';
 import { useScrolledHeader } from '@/hooks/useScrolledHeader';
 import { useActiveSection } from '@/hooks/useActiveSection';
 
@@ -30,36 +28,49 @@ const DEFAULT_NAV_LABELS: Record<Exclude<SectionKey, 'hero'>, string> = {
 };
 
 export function PortfolioPage() {
-  const { portfolio: demoFallback } = useDemoPortfolio();
-
-  const { data: livePortfolio, isLoading } = useQuery({
+  const {
+    data: portfolio,
+    isLoading,
+    isError,
+    error,
+    refetch,
+  } = useQuery({
     queryKey: ['public', 'portfolio'],
     queryFn: () => apiClient.get<PublicPortfolioPayload>('/public/portfolio'),
-    retry: 1,
+    retry: 2,
+    retryDelay: 1500,
     staleTime: 30_000,
   });
 
-  // Use live Backend PostgreSQL data whenever available; fallback to DEMO only if backend is offline
-  const portfolio = livePortfolio ?? demoFallback;
-  const isLive = Boolean(livePortfolio);
-
   useEffect(() => {
-    if (portfolio.profile.display_name) {
+    if (portfolio?.profile.display_name) {
       document.title = `${portfolio.profile.display_name} | Creative Portfolio`;
     }
-  }, [portfolio.profile.display_name]);
+  }, [portfolio?.profile.display_name]);
 
   const isScrolled = useScrolledHeader();
 
   const orderedSections = useMemo(
     () =>
-      [...portfolio.sections]
+      [...(portfolio?.sections ?? [])]
         .filter((s) => s.is_enabled)
         .sort((a, b) => a.sort_order - b.sort_order),
-    [portfolio.sections]
+    [portfolio?.sections]
   );
 
   const sectionHasContent = useMemo<Record<SectionKey, boolean>>(() => {
+    if (!portfolio) {
+      return {
+        hero: false,
+        about: false,
+        skills: false,
+        projects: false,
+        experience: false,
+        education: false,
+        workflow: false,
+        contact: false,
+      };
+    }
     const p = portfolio.profile;
     return {
       hero: true,
@@ -103,10 +114,51 @@ export function PortfolioPage() {
   const hasContactSection =
     orderedSections.some((s) => s.section_key === 'contact') && sectionHasContent.contact;
 
-  if (isLoading && !livePortfolio) {
+  if (isLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[var(--color-bg)] text-[var(--color-muted)]">
-        <p className="text-[length:var(--text-sm)]">Đang tải Portfolio...</p>
+      <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-[var(--color-bg)] px-5 text-center text-[var(--color-muted)]">
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-[var(--color-border)] border-t-[var(--color-primary)]" />
+        <p className="text-[length:var(--text-sm)] font-medium text-[var(--color-heading)]">
+          Đang tải Portfolio...
+        </p>
+        <p className="max-w-sm text-[length:var(--text-xs)] text-[var(--color-muted)]">
+          Nếu máy chủ vừa khởi động lại, quá trình tải lần đầu có thể mất vài chục giây.
+        </p>
+      </div>
+    );
+  }
+
+  if (isError || !portfolio) {
+    const isPrivate = error instanceof ApiClientError && error.code === 'PORTFOLIO_NOT_PUBLIC';
+    return (
+      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-[var(--color-bg)] px-5 text-center">
+        <h1 className="font-display text-[length:var(--text-h2)] font-bold text-[var(--color-heading)]">
+          {isPrivate
+            ? 'Portfolio hiện đang ở chế độ riêng tư'
+            : 'Chưa thể kết nối đến máy chủ Portfolio'}
+        </h1>
+        <p className="max-w-md text-[length:var(--text-sm)] text-[var(--color-muted)]">
+          {isPrivate
+            ? 'Chủ sở hữu đang cập nhật nội dung và chưa công khai trang này.'
+            : 'Máy chủ có thể đang khởi động lại hoặc chưa cấu hình kết nối. Vui lòng thử tải lại.'}
+        </p>
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          {!isPrivate && (
+            <button
+              type="button"
+              onClick={() => void refetch()}
+              className="min-h-[42px] rounded-[var(--radius-md)] bg-[var(--color-primary)] px-5 py-2 text-[length:var(--text-sm)] font-semibold text-[var(--color-on-primary)] cursor-pointer"
+            >
+              Thử lại
+            </button>
+          )}
+          <a
+            href="/admin/login"
+            className="min-h-[42px] inline-flex items-center rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] px-5 py-2 text-[length:var(--text-sm)] font-medium text-[var(--color-heading)]"
+          >
+            Đăng nhập Owner
+          </a>
+        </div>
       </div>
     );
   }
@@ -119,7 +171,7 @@ export function PortfolioPage() {
       activeSectionId={activeSectionId}
       isScrolled={isScrolled}
       hasContactSection={hasContactSection}
-      isDemo={!isLive || portfolio.profile.display_name.includes('[DEMO]')}
+      isDemo={false}
     >
       {orderedSections.map((section) => {
         if (!sectionHasContent[section.section_key]) return null;
@@ -132,7 +184,7 @@ export function PortfolioPage() {
                 profile={portfolio.profile}
                 templateKey={portfolio.settings.template_key}
                 variant={portfolio.settings.component_config.hero}
-                isDemo={!isLive || portfolio.profile.display_name.includes('[DEMO]')}
+                isDemo={false}
               />
             );
           case 'about':
@@ -209,8 +261,6 @@ export function PortfolioPage() {
             return null;
         }
       })}
-
-      {!isLive && <DemoAppearanceBar />}
     </PublicLayout>
   );
 }
