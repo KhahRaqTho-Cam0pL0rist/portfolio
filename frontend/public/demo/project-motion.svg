@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Khung hình minh họa dự án Motion Graphics">
+  <defs>
+    <linearGradient id="mBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E7F2EC"/>
+      <stop offset="55%" stop-color="#D5E8DF"/>
+      <stop offset="100%" stop-color="#C1DDD1"/>
+    </linearGradient>
+    <linearGradient id="prism1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E7A69"/>
+      <stop offset="100%" stop-color="#124D42"/>
+    </linearGradient>
+    <linearGradient id="prism2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#D6E5DD"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#mBg)"/>
+  <!-- Editorial grid -->
+  <g stroke="#1C2824" stroke-opacity="0.08" stroke-width="1">
+    <line x1="320" y1="0" x2="320" y2="720"/>
+    <line x1="640" y1="0" x2="640" y2="720"/>
+    <line x1="960" y1="0" x2="960" y2="720"/>
+    <line x1="0" y1="240" x2="1280" y2="240"/>
+    <line x1="0" y1="480" x2="1280" y2="480"/>
+  </g>
+  <!-- Sculptural 3D-inspired kinetic forms -->
+  <rect x="270" y="150" width="290" height="420" rx="28" fill="url(#prism1)" transform="rotate(-8 415 360)"/>
+  <circle cx="670" cy="360" r="168" fill="url(#prism2)" stroke="#1E7A69" stroke-opacity="0.3" stroke-width="2"/>
+  <circle cx="670" cy="360" r="88" fill="#1C2824"/>
+  <rect x="780" y="210" width="220" height="220" rx="24" fill="#C86446" opacity="0.88" transform="rotate(14 890 320)"/>
+  <text x="64" y="666" font-family="monospace" font-size="15" fill="#1C2824" opacity="0.65">DEMO MOTION IDENTITY · KEYFRAME 048 / 120</text>
+</svg>

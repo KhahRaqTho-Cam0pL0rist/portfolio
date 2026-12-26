@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Khung hình minh họa phim tài liệu ngắn">
+  <defs>
+    <linearGradient id="docBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F2EAE0"/>
+      <stop offset="50%" stop-color="#E4D6C4"/>
+      <stop offset="100%" stop-color="#C8B6A0"/>
+    </linearGradient>
+    <radialGradient id="morningSun" cx="26%" cy="28%" r="60%">
+      <stop offset="0%" stop-color="#FFFDF8" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#E4D6C4" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#docBg)"/>
+  <rect width="1280" height="720" fill="url(#morningSun)"/>
+  <!-- Architectural sunlit alley planes -->
+  <polygon points="0,0 440,0 320,720 0,720" fill="#2A241E" opacity="0.1"/>
+  <polygon points="860,0 1280,0 1280,720 740,720" fill="#2A241E" opacity="0.16"/>
+  <polygon points="360,120 790,120 720,560 310,560" fill="#FFFDF8" opacity="0.32"/>
+  <!-- Minimalist workshop arch & shadows -->
+  <path d="M460 560 V330 A140 140 0 0 1 740 330 V560 Z" fill="#231E1A" opacity="0.72"/>
+  <circle cx="600" cy="370" r="64" fill="#C86446" opacity="0.82"/>
+  <path d="M220 560 H1060" stroke="#231E1A" stroke-width="2" opacity="0.35"/>
+  <!-- Film frame border -->
+  <rect x="44" y="44" width="1192" height="632" fill="none" stroke="#231E1A" stroke-opacity="0.22" stroke-width="1.5"/>
+  <text x="72" y="646" font-family="monospace" font-size="15" fill="#231E1A" opacity="0.65">DEMO DOCUMENTARY STILL · 16:9 · SAIGON MORNING STUDY</text>
+</svg>

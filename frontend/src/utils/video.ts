@@ -1,0 +1,74 @@
+import { type MediaAsset } from '@/types/portfolio';
+
+const YOUTUBE_ID_RE = /^[a-zA-Z0-9_-]{11}$/;
+const VIMEO_ID_RE = /^\d{5,15}$/;
+
+/**
+ * Safely derives an allowlisted YouTube/Vimeo MediaAsset from a project's external_url
+ * when cover_media was not separately attached in Tab 3.
+ */
+export function deriveVideoMediaFromUrl(
+  rawUrl?: string | null,
+  title?: string
+): MediaAsset | null {
+  if (!rawUrl) return null;
+  const trimmed = rawUrl.trim();
+  if (!trimmed || trimmed.includes('<') || trimmed.includes('>')) return null;
+
+  let parsed: URL;
+  try {
+    parsed = new URL(trimmed);
+  } catch {
+    return null;
+  }
+
+  const host = parsed.hostname.toLowerCase().replace(/^www\./, '');
+
+  if (host === 'youtube.com' || host === 'm.youtube.com' || host === 'youtu.be') {
+    let videoId: string | null = null;
+    if (host === 'youtu.be') {
+      videoId = parsed.pathname.split('/').filter(Boolean)[0] ?? null;
+    } else if (parsed.pathname === '/watch') {
+      videoId = parsed.searchParams.get('v');
+    } else if (parsed.pathname.startsWith('/shorts/') || parsed.pathname.startsWith('/embed/')) {
+      videoId = parsed.pathname.split('/').filter(Boolean)[1] ?? null;
+    }
+
+    if (videoId && YOUTUBE_ID_RE.test(videoId)) {
+      return {
+        id: `derived-yt-${videoId}`,
+        media_type: 'video',
+        source_type: 'external',
+        url: `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`,
+        thumbnail_url: `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`,
+        external_url: `https://www.youtube.com/watch?v=${videoId}`,
+        provider: 'youtube',
+        provider_media_id: videoId,
+        embed_url: `https://www.youtube-nocookie.com/embed/${videoId}?rel=0`,
+        alt_text: title ? `Video YouTube: ${title}` : 'Video YouTube',
+      };
+    }
+  }
+
+  if (host === 'vimeo.com' || host === 'player.vimeo.com') {
+    const segments = parsed.pathname.split('/').filter(Boolean);
+    const candidate =
+      host === 'player.vimeo.com' && segments[0] === 'video' ? segments[1] : segments[0];
+    if (candidate && VIMEO_ID_RE.test(candidate)) {
+      return {
+        id: `derived-vimeo-${candidate}`,
+        media_type: 'video',
+        source_type: 'external',
+        url: '',
+        thumbnail_url: null,
+        external_url: `https://vimeo.com/${candidate}`,
+        provider: 'vimeo',
+        provider_media_id: candidate,
+        embed_url: `https://player.vimeo.com/video/${candidate}?dnt=1`,
+        alt_text: title ? `Video Vimeo: ${title}` : 'Video Vimeo',
+      };
+    }
+  }
+
+  return null;
+}

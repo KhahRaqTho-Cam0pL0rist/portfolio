@@ -1,0 +1,177 @@
+@import 'tailwindcss';
+@import './tokens.css';
+@import './themes.css';
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    color: var(--color-body);
+    background-color: var(--color-bg);
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--scroll-offset);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-bg);
+    color: var(--color-body);
+    line-height: var(--leading-body);
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--color-heading);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-primary) 20%, transparent);
+    color: var(--color-heading);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  a {
+    text-underline-offset: 0.22em;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.portfolio-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .portfolio-container {
+    padding-inline: 2rem;
+  }
+}
+
+@media (min-width: 1600px) {
+  .portfolio-container {
+    max-width: var(--container-wide);
+  }
+}
+
+.portfolio-section {
+  scroll-margin-top: var(--scroll-offset);
+  padding-block: var(--space-section-y);
+}
+
+/* Sticky Header — always visually separated from body, GPU-friendly (no heavy blur repaint) */
+.public-header {
+  position: fixed;
+  top: 0;
+  inset-inline: 0;
+  z-index: var(--z-sticky-nav);
+  height: var(--header-height-mobile);
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: 0 1px 0 0 transparent;
+  transition:
+    background-color var(--duration-nav) var(--ease-standard),
+    box-shadow var(--duration-nav) var(--ease-standard),
+    border-color var(--duration-nav) var(--ease-standard);
+  will-change: background-color, box-shadow;
+}
+
+@media (min-width: 768px) {
+  .public-header {
+    height: var(--header-height-desktop);
+  }
+}
+
+.public-header[data-scrolled='true'] {
+  background-color: var(--color-surface);
+  border-bottom-color: var(--color-border);
+  box-shadow: var(--shadow-header);
+}
+
+/* Nav link active underline */
+.nav-link-indicator {
+  position: relative;
+}
+
+.nav-link-indicator::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  background-color: var(--color-primary);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--duration-quick) var(--ease-out-expo);
+}
+
+.nav-link-indicator[aria-current='location']::after,
+.nav-link-indicator:hover::after {
+  transform: scaleX(1);
+}
+
+/* One-time CSS Scroll Reveal */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity var(--duration-reveal) var(--ease-out-expo),
+    transform var(--duration-reveal) var(--ease-out-expo);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.scroll-reveal[data-revealed='true'] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Strict prefers-reduced-motion contract */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .scroll-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

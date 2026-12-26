@@ -1,0 +1,95 @@
+/* Theme Presets — orthogonal to Template structure */
+
+[data-theme='editorial-mint'] {
+  --color-bg: #F6F7F3;
+  --color-surface: #FFFFFF;
+  --color-surface-soft: #E8F2EC;
+  --color-primary: #1E7A69;
+  --color-primary-hover: #176254;
+  --color-on-primary: #FFFFFF;
+  --color-heading: #1C2824;
+  --color-body: #3A4944;
+  --color-muted: #5B6B65;
+  --color-border: #D7E2DC;
+  --color-accent-warm: #B24E32;
+  --shadow-header: 0 4px 20px -4px rgba(16, 24, 20, 0.08);
+  --shadow-card: 0 2px 10px -2px rgba(16, 24, 20, 0.05);
+  --shadow-card-hover: 0 14px 32px -10px rgba(16, 24, 20, 0.12);
+}
+
+[data-theme='cinematic-dark'] {
+  --color-bg: #101413;
+  --color-surface: #171D1B;
+  --color-surface-soft: #141B19;
+  --color-primary: #4EC4AC;
+  --color-primary-hover: #6CD4BF;
+  --color-on-primary: #0B1714;
+  --color-heading: #F2F5F3;
+  --color-body: #C9D3CF;
+  --color-muted: #91A19B;
+  --color-border: #27322E;
+  --color-accent-warm: #E0876A;
+  --shadow-header: 0 6px 24px -4px rgba(0, 0, 0, 0.45);
+  --shadow-card: 0 2px 12px -2px rgba(0, 0, 0, 0.35);
+  --shadow-card-hover: 0 18px 36px -10px rgba(0, 0, 0, 0.55);
+}
+
+[data-theme='warm-neutral'] {
+  --color-bg: #FAF7F2;
+  --color-surface: #FFFFFF;
+  --color-surface-soft: #F2EBE1;
+  --color-primary: #9E4A2C;
+  --color-primary-hover: #7F3920;
+  --color-on-primary: #FFFFFF;
+  --color-heading: #231E1A;
+  --color-body: #463E38;
+  --color-muted: #6E635B;
+  --color-border: #E4DBD0;
+  --color-accent-warm: #2A7265;
+  --shadow-header: 0 4px 20px -4px rgba(35, 30, 26, 0.08);
+  --shadow-card: 0 2px 10px -2px rgba(35, 30, 26, 0.05);
+  --shadow-card-hover: 0 14px 32px -10px rgba(35, 30, 26, 0.12);
+}
+
+[data-theme='bold-creative'] {
+  --color-bg: #F8F7F4;
+  --color-surface: #FFFFFF;
+  --color-surface-soft: #EFECE4;
+  --color-primary: #1D4ED8;
+  --color-primary-hover: #1E40AF;
+  --color-on-primary: #FFFFFF;
+  --color-heading: #121417;
+  --color-body: #323842;
+  --color-muted: #5A6270;
+  --color-border: #D8DCE3;
+  --color-accent-warm: #D94826;
+  --shadow-header: 0 4px 20px -4px rgba(18, 20, 23, 0.08);
+  --shadow-card: 0 2px 10px -2px rgba(18, 20, 23, 0.05);
+  --shadow-card-hover: 0 14px 32px -10px rgba(18, 20, 23, 0.13);
+}
+
+/* Template structural overrides (radii & framing — colors stay with Theme) */
+[data-template='editorial-mint'] {
+  --radius-card: 0.75rem;
+  --radius-frame: 0.875rem;
+}
+
+[data-template='cinematic-dark'] {
+  --radius-card: 0.375rem;
+  --radius-frame: 0.5rem;
+  --color-screening-bg: #0B0F0E;
+  --color-screening-surface: #131917;
+}
+
+[data-template='creative-grid'] {
+  --radius-card: 0.125rem;
+  --radius-frame: 0.25rem;
+  /* Concept 2 Print Magazine stays bright gallery-print with high-contrast rules */
+  --color-screening-bg: var(--color-surface-soft);
+  --color-screening-surface: var(--color-surface);
+  --color-screening-heading: var(--color-heading);
+  --color-screening-body: var(--color-body);
+  --color-screening-muted: var(--color-muted);
+  --color-screening-border: var(--color-border);
+  --color-screening-accent: var(--color-primary);
+}

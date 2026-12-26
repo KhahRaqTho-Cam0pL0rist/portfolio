@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Chân dung minh họa sinh viên Truyền thông đa phương tiện">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E6F1EB"/>
+      <stop offset="55%" stop-color="#D7E8DF"/>
+      <stop offset="100%" stop-color="#C6DDD1"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="72%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#E6F1EB" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="coat" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#21342E"/>
+      <stop offset="100%" stop-color="#14211D"/>
+    </linearGradient>
+    <linearGradient id="lens" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2E8E7B"/>
+      <stop offset="50%" stop-color="#164E43"/>
+      <stop offset="100%" stop-color="#0E2420"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <rect width="800" height="1000" fill="url(#sun)"/>
+  <!-- Architectural studio light window shadow -->
+  <path d="M0 110 L360 0 L520 0 L0 310 Z" fill="#FFFFFF" opacity="0.28"/>
+  <path d="M560 0 L800 0 L800 420 L480 240 Z" fill="#1E7A69" opacity="0.06"/>
+  <!-- Viewfinder editorial guides -->
+  <g stroke="#1E7A69" stroke-opacity="0.28" stroke-width="1.5" fill="none">
+    <path d="M56 84 V56 H84"/>
+    <path d="M744 84 V56 H716"/>
+    <path d="M56 916 V944 H84"/>
+    <path d="M744 916 V944 H716"/>
+    <line x1="400" y1="48" x2="400" y2="72"/>
+    <line x1="400" y1="928" x2="400" y2="952"/>
+  </g>
+  <!-- Editorial stylized creative silhouette & cinema camera -->
+  <circle cx="400" cy="360" r="165" fill="#1E7A69" opacity="0.1"/>
+  <circle cx="400" cy="340" r="96" fill="#2A3C36"/>
+  <path d="M210 780 C215 585 280 500 400 500 C520 500 585 585 590 780 L610 1000 L190 1000 Z" fill="url(#coat)"/>
+  <!-- Minimalist shirt collar -->
+  <path d="M352 505 L400 585 L448 505 Z" fill="#F6F7F3"/>
+  <!-- Cinema Camera Body held at chest -->
+  <g transform="translate(275, 575)">
+    <rect x="0" y="34" width="250" height="146" rx="18" fill="#18221F" stroke="#3B534B" stroke-width="2"/>
+    <rect x="52" y="8" width="112" height="32" rx="8" fill="#22302C"/>
+    <circle cx="212" cy="64" r="9" fill="#C86446"/>
+    <rect x="20" y="56" width="38" height="14" rx="4" fill="#3B534B"/>
+    <!-- Cinema Lens -->
+    <circle cx="128" cy="108" r="62" fill="#0F1715" stroke="#4D6B62" stroke-width="3"/>
+    <circle cx="128" cy="108" r="46" fill="url(#lens)" stroke="#295B50" stroke-width="2"/>
+    <circle cx="128" cy="108" r="24" fill="#0B1815"/>
+    <circle cx="114" cy="94" r="10" fill="#A6E3D4" opacity="0.55"/>
+    <circle cx="144" cy="124" r="5" fill="#FFFFFF" opacity="0.35"/>
+  </g>
+  <!-- Subtle editorial plate footer -->
+  <text x="58" y="906" font-family="system-ui, sans-serif" font-size="13" letter-spacing="3" fill="#1C2824" opacity="0.58">DEMO PORTRAIT PLATE · 35MM F/1.8</text>
+  <text x="742" y="906" text-anchor="end" font-family="system-ui, sans-serif" font-size="13" letter-spacing="2" fill="#1E7A69" opacity="0.72">4:5 EDITORIAL</text>
+</svg>

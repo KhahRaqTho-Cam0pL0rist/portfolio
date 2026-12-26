@@ -1,0 +1,345 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id               String             @id @default(uuid()) @db.Uuid
+  email            String?            @unique @db.VarChar(255)
+  accessCodeHash   String             @map("access_code_hash")
+  /// Canonical free-text career direction attribute (nullable, non-enum)
+  careerDirection  String?            @map("career_direction") @db.VarChar(255)
+  status           String             @default("active") @db.VarChar(20)
+  lastLoginAt      DateTime?          @map("last_login_at") @db.Timestamptz(6)
+  createdAt        DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime           @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  sessions          AuthSession[]
+  profile           UserProfile?
+  settings          UserSetting?
+  socialLinks       SocialLink[]
+  skillGroups       SkillGroup[]
+  skills            Skill[]
+  projects          Project[]
+  projectTags       ProjectTag[]
+  mediaAssets       MediaAsset[]
+  portfolioSections PortfolioSection[]
+  experiences       Experience[]
+  educations        Education[]
+  workflowSteps     WorkflowStep[]
+
+  @@map("users")
+}
+
+model AuthSession {
+  id         String    @id @default(uuid()) @db.Uuid
+  userId     String    @map("user_id") @db.Uuid
+  tokenHash  String    @unique @map("token_hash")
+  expiresAt  DateTime  @map("expires_at") @db.Timestamptz(6)
+  revokedAt  DateTime? @map("revoked_at") @db.Timestamptz(6)
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  lastUsedAt DateTime? @map("last_used_at") @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId], map: "idx_auth_sessions_user_id")
+  @@index([expiresAt], map: "idx_auth_sessions_expires_at")
+  @@map("auth_sessions")
+}
+
+model UserProfile {
+  id                  String   @id @default(uuid()) @db.Uuid
+  userId              String   @unique @map("user_id") @db.Uuid
+  displayName         String   @map("display_name") @db.VarChar(150)
+  fullName            String?  @map("full_name") @db.VarChar(150)
+  headline            String?  @db.VarChar(255)
+  shortBio            String?  @map("short_bio") @db.VarChar(500)
+  aboutContent        String?  @map("about_content")
+  university          String?  @db.VarChar(255)
+  major               String?  @db.VarChar(255)
+  academicYear        String?  @map("academic_year") @db.VarChar(50)
+  /// Controls opt-in public visibility of users.career_direction (default FALSE)
+  showCareerDirection Boolean  @default(false) @map("show_career_direction")
+  location            String?  @db.VarChar(255)
+  availabilityLabel   String?  @map("availability_label") @db.VarChar(100)
+  avatarMediaId       String?  @map("avatar_media_id") @db.Uuid
+  heroMediaId         String?  @map("hero_media_id") @db.Uuid
+  isPublic            Boolean  @default(false) @map("is_public")
+  createdAt           DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  avatarMedia MediaAsset? @relation("ProfileAvatar", fields: [avatarMediaId], references: [id], onDelete: SetNull)
+  heroMedia   MediaAsset? @relation("ProfileHero", fields: [heroMediaId], references: [id], onDelete: SetNull)
+
+  @@map("user_profiles")
+}
+
+model SocialLink {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  platform  String   @db.VarChar(50)
+  label     String?  @db.VarChar(100)
+  url       String
+  isVisible Boolean  @default(true) @map("is_visible")
+  sortOrder Int      @default(0) @map("sort_order")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, sortOrder], map: "idx_social_links_user_order")
+  @@map("social_links")
+}
+
+model SkillGroup {
+  id          String   @id @default(uuid()) @db.Uuid
+  userId      String   @map("user_id") @db.Uuid
+  name        String   @db.VarChar(120)
+  description String?  @db.VarChar(500)
+  sortOrder   Int      @default(0) @map("sort_order")
+  isVisible   Boolean  @default(true) @map("is_visible")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user   User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  skills Skill[]
+
+  @@unique([userId, name])
+  @@map("skill_groups")
+}
+
+model Skill {
+  id                String   @id @default(uuid()) @db.Uuid
+  userId            String   @map("user_id") @db.Uuid
+  groupId           String?  @map("group_id") @db.Uuid
+  name              String   @db.VarChar(120)
+  description       String?  @db.VarChar(500)
+  proficiencyLabel  String?  @map("proficiency_label") @db.VarChar(80)
+  iconMediaId       String?  @map("icon_media_id") @db.Uuid
+  sortOrder         Int      @default(0) @map("sort_order")
+  isVisible         Boolean  @default(true) @map("is_visible")
+  publicationStatus String   @default("published") @map("publication_status") @db.VarChar(20)
+  createdAt         DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user      User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  group     SkillGroup? @relation(fields: [groupId], references: [id], onDelete: SetNull)
+  iconMedia MediaAsset? @relation("SkillIcon", fields: [iconMediaId], references: [id], onDelete: SetNull)
+
+  @@index([userId, sortOrder], map: "idx_skills_user_order")
+  @@index([groupId], map: "idx_skills_group_id")
+  @@map("skills")
+}
+
+model Project {
+  id                String    @id @default(uuid()) @db.Uuid
+  userId            String    @map("user_id") @db.Uuid
+  title             String    @db.VarChar(200)
+  slug              String    @db.VarChar(220)
+  shortDescription  String?   @map("short_description") @db.VarChar(500)
+  description       String?
+  participationType String?   @map("participation_type") @db.VarChar(30)
+  role              String?   @db.VarChar(150)
+  tools             String[]  @default([])
+  coverMediaId      String?   @map("cover_media_id") @db.Uuid
+  startDate         DateTime? @map("start_date") @db.Date
+  endDate           DateTime? @map("end_date") @db.Date
+  externalUrl       String?   @map("external_url")
+  isFeatured        Boolean   @default(false) @map("is_featured")
+  sortOrder         Int       @default(0) @map("sort_order")
+  publicationStatus String    @default("draft") @map("publication_status") @db.VarChar(20)
+  publishedAt       DateTime? @map("published_at") @db.Timestamptz(6)
+  createdAt         DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user         User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  coverMedia   MediaAsset?          @relation("ProjectCover", fields: [coverMediaId], references: [id], onDelete: SetNull)
+  tagRelations ProjectTagRelation[]
+  mediaItems   ProjectMedia[]
+
+  @@unique([userId, slug])
+  @@index([userId, publicationStatus, sortOrder], map: "idx_projects_user_status_order")
+  @@map("projects")
+}
+
+model ProjectTag {
+  id          String   @id @default(uuid()) @db.Uuid
+  userId      String   @map("user_id") @db.Uuid
+  name        String   @db.VarChar(100)
+  slug        String   @db.VarChar(120)
+  description String?  @db.VarChar(300)
+  color       String?  @db.VarChar(20)
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user         User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tagRelations ProjectTagRelation[]
+
+  @@unique([userId, name])
+  @@unique([userId, slug])
+  @@map("project_tags")
+}
+
+model ProjectTagRelation {
+  projectId String   @map("project_id") @db.Uuid
+  tagId     String   @map("tag_id") @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  project Project    @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  tag     ProjectTag @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([projectId, tagId])
+  @@index([tagId], map: "idx_project_tag_relations_tag")
+  @@map("project_tag_relations")
+}
+
+model MediaAsset {
+  id              String   @id @default(uuid()) @db.Uuid
+  userId          String   @map("user_id") @db.Uuid
+  mediaType       String   @map("media_type") @db.VarChar(20)
+  sourceType      String   @map("source_type") @db.VarChar(20)
+  originalName    String?  @map("original_name") @db.VarChar(255)
+  storageProvider String?  @map("storage_provider") @db.VarChar(50)
+  storageKey      String?  @map("storage_key")
+  externalUrl     String?  @map("external_url")
+  provider        String?  @db.VarChar(30)
+  providerMediaId String?  @map("provider_media_id") @db.VarChar(255)
+  embedUrl        String?  @map("embed_url")
+  mimeType        String?  @map("mime_type") @db.VarChar(150)
+  fileSizeBytes   BigInt?  @map("file_size_bytes")
+  width           Int?
+  height          Int?
+  durationSeconds Decimal? @map("duration_seconds") @db.Decimal(10, 2)
+  thumbnailUrl    String?  @map("thumbnail_url")
+  altText         String?  @map("alt_text") @db.VarChar(300)
+  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user            User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  avatarProfiles  UserProfile[]  @relation("ProfileAvatar")
+  heroProfiles    UserProfile[]  @relation("ProfileHero")
+  skillIcons      Skill[]        @relation("SkillIcon")
+  projectCovers   Project[]      @relation("ProjectCover")
+  projectMedia    ProjectMedia[]
+  experienceLogos Experience[]   @relation("ExperienceLogo")
+  workflowIcons   WorkflowStep[] @relation("WorkflowIcon")
+
+  @@index([userId], map: "idx_media_assets_user_id")
+  @@map("media_assets")
+}
+
+model ProjectMedia {
+  id           String   @id @default(uuid()) @db.Uuid
+  projectId    String   @map("project_id") @db.Uuid
+  mediaAssetId String   @map("media_asset_id") @db.Uuid
+  displayRole  String   @default("gallery") @map("display_role") @db.VarChar(30)
+  caption      String?  @db.VarChar(500)
+  sortOrder    Int      @default(0) @map("sort_order")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  project    Project    @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  mediaAsset MediaAsset @relation(fields: [mediaAssetId], references: [id], onDelete: Restrict)
+
+  @@unique([projectId, mediaAssetId, displayRole])
+  @@index([projectId, sortOrder], map: "idx_project_media_project_order")
+  @@map("project_media")
+}
+
+model UserSetting {
+  id              String   @id @default(uuid()) @db.Uuid
+  userId          String   @unique @map("user_id") @db.Uuid
+  templateKey     String   @default("editorial-mint") @map("template_key") @db.VarChar(100)
+  themeKey        String   @default("editorial-mint") @map("theme_key") @db.VarChar(100)
+  colorConfig     Json     @default("{}") @map("color_config")
+  componentConfig Json     @default("{}") @map("component_config")
+  customConfig    Json     @default("{}") @map("custom_config")
+  updatedAt       DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_settings")
+}
+
+model PortfolioSection {
+  id                  String   @id @default(uuid()) @db.Uuid
+  userId              String   @map("user_id") @db.Uuid
+  sectionKey          String   @map("section_key") @db.VarChar(80)
+  titleOverride       String?  @map("title_override") @db.VarChar(200)
+  descriptionOverride String?  @map("description_override")
+  isEnabled           Boolean  @default(true) @map("is_enabled")
+  sortOrder           Int      @default(0) @map("sort_order")
+  sectionConfig       Json     @default("{}") @map("section_config")
+  updatedAt           DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, sectionKey])
+  @@map("portfolio_sections")
+}
+
+model Experience {
+  id                String    @id @default(uuid()) @db.Uuid
+  userId            String    @map("user_id") @db.Uuid
+  position          String    @db.VarChar(200)
+  organization      String?   @db.VarChar(200)
+  description       String?
+  achievements      String?
+  startDate         DateTime? @map("start_date") @db.Date
+  endDate           DateTime? @map("end_date") @db.Date
+  isCurrent         Boolean   @default(false) @map("is_current")
+  logoMediaId       String?   @map("logo_media_id") @db.Uuid
+  sortOrder         Int       @default(0) @map("sort_order")
+  publicationStatus String    @default("draft") @map("publication_status") @db.VarChar(20)
+  createdAt         DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user      User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  logoMedia MediaAsset? @relation("ExperienceLogo", fields: [logoMediaId], references: [id], onDelete: SetNull)
+
+  @@index([userId, sortOrder], map: "idx_experiences_user_order")
+  @@map("experiences")
+}
+
+model Education {
+  id                String    @id @default(uuid()) @db.Uuid
+  userId            String    @map("user_id") @db.Uuid
+  institution       String    @db.VarChar(200)
+  major             String?   @db.VarChar(200)
+  description       String?
+  startDate         DateTime? @map("start_date") @db.Date
+  endDate           DateTime? @map("end_date") @db.Date
+  achievement       String?
+  sortOrder         Int       @default(0) @map("sort_order")
+  publicationStatus String    @default("draft") @map("publication_status") @db.VarChar(20)
+  createdAt         DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, sortOrder], map: "idx_educations_user_order")
+  @@map("educations")
+}
+
+model WorkflowStep {
+  id          String   @id @default(uuid()) @db.Uuid
+  userId      String   @map("user_id") @db.Uuid
+  title       String   @db.VarChar(150)
+  description String?
+  iconMediaId String?  @map("icon_media_id") @db.Uuid
+  sortOrder   Int      @default(0) @map("sort_order")
+  isVisible   Boolean  @default(true) @map("is_visible")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user      User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  iconMedia MediaAsset? @relation("WorkflowIcon", fields: [iconMediaId], references: [id], onDelete: SetNull)
+
+  @@index([userId, sortOrder], map: "idx_workflow_steps_user_order")
+  @@map("workflow_steps")
+}
