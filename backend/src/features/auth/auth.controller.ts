@@ -12,7 +12,7 @@ export const authController = {
 
     res.cookie(SESSION_COOKIE_NAME, result.rawToken, {
       httpOnly: true,
-      sameSite: env.NODE_ENV === 'production' ? 'none' : 'lax',
+      sameSite: 'lax',
       secure: env.NODE_ENV === 'production',
       expires: result.expiresAt,
       path: '/',
@@ -27,7 +27,7 @@ export const authController = {
     }
     res.clearCookie(SESSION_COOKIE_NAME, {
       httpOnly: true,
-      sameSite: env.NODE_ENV === 'production' ? 'none' : 'lax',
+      sameSite: 'lax',
       secure: env.NODE_ENV === 'production',
       path: '/',
     });

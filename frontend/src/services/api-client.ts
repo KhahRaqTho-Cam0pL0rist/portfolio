@@ -1,5 +1,11 @@
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL?.replace(/\/+$/, '') || 'http://localhost:5000/api/v1';
+// Use same-origin `/api/v1` on Vercel (via vercel.json rewrite) so HttpOnly session
+// cookies stay 100% first-party and never get blocked in Incognito / Safari / iOS.
+const isVercelHost =
+  typeof window !== 'undefined' && window.location.hostname.endsWith('.vercel.app');
+
+const API_BASE_URL = isVercelHost
+  ? '/api/v1'
+  : import.meta.env.VITE_API_BASE_URL?.replace(/\/+$/, '') || '/api/v1';
 
 export class ApiClientError extends Error {
   status: number;
