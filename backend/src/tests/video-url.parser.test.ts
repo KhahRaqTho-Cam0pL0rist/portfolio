@@ -20,12 +20,15 @@ describe('parseExternalVideoUrl', () => {
     expect(res.embedUrl).toBe('https://player.vimeo.com/video/76979871?dnt=1');
   });
 
-  it('parses Google Drive share link safely without forcing an unsafe embed URL', () => {
+  it('parses Google Drive share link to official preview embed and thumbnail URL', () => {
     const res = parseExternalVideoUrl(
       'https://drive.google.com/file/d/1AbCdEfGhIjKlMnOpQrStUvWx/view?usp=sharing'
     );
     expect(res.provider).toBe('google_drive');
-    expect(res.embedUrl).toBeNull();
+    expect(res.embedUrl).toBe('https://drive.google.com/file/d/1AbCdEfGhIjKlMnOpQrStUvWx/preview');
+    expect(res.thumbnailUrl).toBe(
+      'https://drive.google.com/thumbnail?id=1AbCdEfGhIjKlMnOpQrStUvWx&sz=w1280'
+    );
     expect(res.externalUrl).toContain('drive.google.com/file/d/1AbCdEfGhIjKlMnOpQrStUvWx/view');
   });
 

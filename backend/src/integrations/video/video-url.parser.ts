@@ -99,8 +99,8 @@ export function parseExternalVideoUrl(rawInput: string): ParsedExternalVideo {
       provider: 'google_drive',
       providerMediaId: fileId,
       externalUrl: `https://drive.google.com/file/d/${fileId}/view`,
-      embedUrl: null,
-      thumbnailUrl: null,
+      embedUrl: `https://drive.google.com/file/d/${fileId}/preview`,
+      thumbnailUrl: `https://drive.google.com/thumbnail?id=${fileId}&sz=w1280`,
     };
   }
 

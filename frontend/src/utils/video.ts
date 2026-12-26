@@ -2,6 +2,7 @@ import { type MediaAsset } from '@/types/portfolio';
 
 const YOUTUBE_ID_RE = /^[a-zA-Z0-9_-]{11}$/;
 const VIMEO_ID_RE = /^\d{5,15}$/;
+const GDRIVE_ID_RE = /^[a-zA-Z0-9_-]{15,80}$/;
 
 /**
  * Safely derives an allowlisted YouTube/Vimeo MediaAsset from a project's external_url
@@ -66,6 +67,25 @@ export function deriveVideoMediaFromUrl(
         provider_media_id: candidate,
         embed_url: `https://player.vimeo.com/video/${candidate}?dnt=1`,
         alt_text: title ? `Video Vimeo: ${title}` : 'Video Vimeo',
+      };
+    }
+  }
+
+  if (host === 'drive.google.com') {
+    const match = parsed.pathname.match(/\/file\/d\/([^/]+)/);
+    const fileId = match?.[1] ?? parsed.searchParams.get('id');
+    if (fileId && GDRIVE_ID_RE.test(fileId)) {
+      return {
+        id: `derived-gdrive-${fileId}`,
+        media_type: 'video',
+        source_type: 'external',
+        url: `https://drive.google.com/thumbnail?id=${fileId}&sz=w1280`,
+        thumbnail_url: `https://drive.google.com/thumbnail?id=${fileId}&sz=w1280`,
+        external_url: `https://drive.google.com/file/d/${fileId}/view`,
+        provider: 'google_drive',
+        provider_media_id: fileId,
+        embed_url: `https://drive.google.com/file/d/${fileId}/preview`,
+        alt_text: title ? `Video Google Drive: ${title}` : 'Video Google Drive',
       };
     }
   }

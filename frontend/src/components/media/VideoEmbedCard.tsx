@@ -18,16 +18,21 @@ const ALLOWED_EMBED_PREFIXES = [
   'https://player.vimeo.com/video/',
 ];
 
+const GDRIVE_PREVIEW_RE = /^https:\/\/drive\.google\.com\/file\/d\/[a-zA-Z0-9_-]{15,80}\/preview$/;
+
 export function isSafeEmbedUrl(url?: string | null): url is string {
   if (!url) return false;
-  return ALLOWED_EMBED_PREFIXES.some((prefix) => url.startsWith(prefix));
+  return (
+    ALLOWED_EMBED_PREFIXES.some((prefix) => url.startsWith(prefix)) ||
+    GDRIVE_PREVIEW_RE.test(url)
+  );
 }
 
 /**
  * Thumbnail-first video presentation:
  * - Never autoplays video with sound.
- * - Mounts iframe ONLY after explicit user interaction for allowlisted YouTube/Vimeo embed URLs.
- * - Renders a safe external destination card for Google Drive or non-embeddable links.
+ * - Mounts iframe ONLY after explicit user interaction for allowlisted YouTube/Vimeo/Google Drive embed URLs.
+ * - Renders a safe external destination card for non-embeddable links.
  */
 export function VideoEmbedCard({
   media,
@@ -38,14 +43,27 @@ export function VideoEmbedCard({
 }: VideoEmbedCardProps) {
   const [isPlaying, setIsPlaying] = useState(false);
 
+  const resolvedEmbedUrl =
+    media.embed_url ||
+    (media.provider === 'google_drive' && media.provider_media_id
+      ? `https://drive.google.com/file/d/${media.provider_media_id}/preview`
+      : null);
+
   const canEmbed =
     allowInlinePlay &&
-    (media.provider === 'youtube' || media.provider === 'vimeo') &&
-    isSafeEmbedUrl(media.embed_url);
+    (media.provider === 'youtube' ||
+      media.provider === 'vimeo' ||
+      media.provider === 'google_drive') &&
+    isSafeEmbedUrl(resolvedEmbedUrl);
 
-  const posterSrc = media.thumbnail_url || media.url;
+  const posterSrc =
+    media.thumbnail_url ||
+    media.url ||
+    (media.provider === 'google_drive' && media.provider_media_id
+      ? `https://drive.google.com/thumbnail?id=${media.provider_media_id}&sz=w1280`
+      : null);
 
-  if (canEmbed && isPlaying && media.embed_url) {
+  if (canEmbed && isPlaying && resolvedEmbedUrl) {
     return (
       <div
         className={clsx(
@@ -55,14 +73,25 @@ export function VideoEmbedCard({
         )}
       >
         <iframe
-          src={media.embed_url}
+          src={resolvedEmbedUrl}
           title={`Video: ${title}`}
           className="h-full w-full border-0"
-          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowFullScreen
           loading="lazy"
           referrerPolicy="strict-origin-when-cross-origin"
         />
+        {media.provider === 'google_drive' && media.external_url && (
+          <a
+            href={media.external_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] bg-black/75 px-2.5 py-1 text-[11px] font-medium text-white hover:bg-black transition-colors"
+          >
+            <ArrowSquareOut size={13} weight="regular" aria-hidden="true" />
+            Mở trên Google Drive
+          </a>
+        )}
       </div>
     );
   }
