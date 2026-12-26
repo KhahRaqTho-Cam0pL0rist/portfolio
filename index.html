@@ -1,0 +1,2992 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nguyễn Minh Khôi — Camera Operator &amp; Colorist Portfolio</title>
+  <meta
+    name="description"
+    content="Portfolio tuyển dụng Camera Operator và Colorist — Hành trình từng năm học, sản phẩm quay dựng, so sánh chỉnh màu Before/After và thông tin liên hệ hợp tác."
+  />
+  <meta property="og:title" content="Nguyễn Minh Khôi — Cam Operator &amp; Colorist Portfolio" />
+  <meta
+    property="og:description"
+    content="Tổng hợp các dự án quay phim, ánh sáng và chỉnh màu DaVinci Resolve qua 4 năm học."
+  />
+  <meta property="og:type" content="website" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%233A165E'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='28' font-weight='700' fill='%23FAF8FC'%3EMK%3C/text%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* =========================================================================
+       DESIGN SYSTEM — PEARL WHITE · IMPERIAL VELVET PURPLE · SUBTLE OBSIDIAN
+       ========================================================================= */
+    :root {
+      /* Surfaces (Light-first luxury editorial balance) */
+      --bg-canvas: #FAF8FC;
+      --bg-surface: #FFFFFF;
+      --bg-mist: #F2ECF8;
+      --bg-mist-strong: #EAE0F4;
+
+      /* Signature Purple Palette (HSL curated imperial plum -> soft lilac) */
+      --purple-obsidian: #15101C;
+      --purple-royal: #3A165E;
+      --purple-velvet: #2B1046;
+      --purple-amethyst: #623296;
+      --purple-iris: #8E6BB4;
+      --purple-lilac-light: #CBB6E4;
+      --purple-whisper: #DFD2EE;
+
+      /* Inks & Neutrals (Subtle obsidian black undertone) */
+      --ink-primary: #16111D;
+      --ink-secondary: #3B3148;
+      --ink-muted: #6C5F7D;
+      --ink-inverse: #FAF8FC;
+      --ink-inverse-muted: #CBBFD9;
+
+      /* Typography */
+      --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      /* Spacing & Layout */
+      --container-max: 1240px;
+      --nav-height: 74px;
+      --radius-sm: 4px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --radius-pill: 999px;
+
+      /* Elevation & Motion */
+      --shadow-soft: 0 14px 40px -18px rgba(21, 16, 28, 0.14);
+      --shadow-elevated: 0 28px 70px -24px rgba(43, 16, 70, 0.22);
+      --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-canvas);
+      color: var(--ink-secondary);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      position: relative;
+    }
+
+    /* Tactile ultra-fine editorial paper/film grain overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--purple-amethyst);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: clamp(20px, 4vw, 48px);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--purple-amethyst);
+      display: inline-block;
+    }
+
+    .eyebrow-light {
+      color: var(--purple-lilac-light);
+    }
+
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.2vw, 3.35rem);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+    }
+
+    .section-heading em {
+      font-style: italic;
+      font-weight: 500;
+      color: var(--purple-royal);
+    }
+
+    .section-desc {
+      font-size: 0.98rem;
+      color: var(--ink-muted);
+      max-width: 58ch;
+      line-height: 1.72;
+    }
+
+    /* Subtle reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s var(--ease-cinema), transform 0.7s var(--ease-cinema);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    /* =========================================================================
+       BUTTONS
+       ========================================================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.25s var(--ease-cinema), background-color 0.25s ease,
+                  border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background-color: var(--purple-royal);
+      color: var(--ink-inverse);
+      box-shadow: 0 10px 24px -10px rgba(58, 22, 94, 0.48);
+    }
+    .btn-primary:hover {
+      background-color: var(--purple-obsidian);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px -12px rgba(21, 16, 28, 0.5);
+    }
+
+    .btn-obsidian {
+      background-color: var(--purple-obsidian);
+      color: var(--ink-inverse);
+    }
+    .btn-obsidian:hover {
+      background-color: var(--purple-royal);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--ink-primary);
+      border-color: rgba(22, 17, 29, 0.22);
+    }
+    .btn-outline:hover {
+      border-color: var(--purple-royal);
+      color: var(--purple-royal);
+      background-color: rgba(58, 22, 94, 0.04);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost-light {
+      background-color: rgba(250, 248, 252, 0.08);
+      color: var(--ink-inverse);
+      border-color: rgba(250, 248, 252, 0.24);
+    }
+    .btn-ghost-light:hover {
+      background-color: var(--ink-inverse);
+      color: var(--purple-obsidian);
+      transform: translateY(-2px);
+    }
+
+    .btn-sm {
+      padding: 9px 16px;
+      font-size: 0.78rem;
+    }
+
+    /* =========================================================================
+       NAVIGATION
+       ========================================================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      height: var(--nav-height);
+      background: rgba(250, 248, 252, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(58, 22, 94, 0.09);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .site-header.is-scrolled {
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom-color: rgba(58, 22, 94, 0.14);
+    }
+
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      color: var(--ink-primary);
+      line-height: 1;
+    }
+
+    .brand-mark span {
+      color: var(--purple-amethyst);
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      border-left: 1px solid var(--purple-whisper);
+      padding-left: 12px;
+      display: none;
+    }
+
+    @media (min-width: 520px) {
+      .brand-sub {
+        display: inline-block;
+      }
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      position: relative;
+      padding-block: 4px;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1.5px;
+      background: var(--purple-royal);
+      transition: width 0.28s var(--ease-cinema);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.is-active {
+      color: var(--purple-royal);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.is-active::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: none;
+      align-items: center;
+      gap: 10px;
+    }
+
+    @media (min-width: 960px) {
+      .nav-links {
+        display: flex;
+      }
+      .nav-actions {
+        display: flex;
+      }
+    }
+
+    .mobile-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(58, 22, 94, 0.16);
+      background: var(--bg-surface);
+      cursor: pointer;
+    }
+
+    @media (min-width: 960px) {
+      .mobile-toggle {
+        display: none;
+      }
+    }
+
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      inset: var(--nav-height) 0 auto 0;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--purple-whisper);
+      box-shadow: var(--shadow-elevated);
+      padding: 20px 24px 28px;
+      z-index: 59;
+    }
+
+    .mobile-drawer.is-open {
+      display: block;
+    }
+
+    .mobile-drawer ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 18px;
+    }
+
+    .mobile-drawer a.mobile-link {
+      display: block;
+      padding: 12px 4px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--ink-primary);
+      border-bottom: 1px solid var(--bg-mist);
+    }
+
+    /* =========================================================================
+       HERO — AVATAR & BIO OPENING
+       ========================================================================= */
+    .hero {
+      position: relative;
+      padding-block: clamp(44px, 6vw, 84px) clamp(56px, 7vw, 96px);
+      overflow: hidden;
+      background:
+        radial-gradient(62% 58% at 82% 24%, rgba(142, 107, 180, 0.13) 0%, rgba(250, 248, 252, 0) 70%),
+        radial-gradient(48% 48% at 8% 84%, rgba(58, 22, 94, 0.06) 0%, rgba(250, 248, 252, 0) 72%),
+        var(--bg-canvas);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(38px, 5vw, 72px);
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.18fr) minmax(340px, 0.82fr);
+      }
+    }
+
+    .hero-copy {
+      max-width: 660px;
+    }
+
+    .hero-kicker {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .hero-kicker-line {
+      width: 34px;
+      height: 1px;
+      background: var(--purple-amethyst);
+      flex-shrink: 0;
+    }
+
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: clamp(2.65rem, 6vw, 4.85rem);
+      font-weight: 600;
+      line-height: 1.03;
+      letter-spacing: -0.025em;
+      color: var(--ink-primary);
+      margin-bottom: 20px;
+    }
+
+    .hero-name span {
+      display: block;
+      font-style: italic;
+      font-weight: 500;
+      color: var(--purple-royal);
+    }
+
+    /* Bold Dual-Role Lockup emphasizing Cam Operator & Colorist */
+    .role-lockup {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 16px;
+      padding-block: 14px;
+      margin-bottom: 24px;
+      border-top: 1px solid var(--purple-whisper);
+      border-bottom: 1px solid var(--purple-whisper);
+    }
+
+    .role-lockup-item {
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--purple-obsidian);
+    }
+
+    .role-lockup-item.accent {
+      color: var(--purple-royal);
+    }
+
+    .role-lockup-divider {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--purple-iris);
+      line-height: 1;
+    }
+
+    .hero-bio {
+      font-size: clamp(0.96rem, 1.3vw, 1.06rem);
+      color: var(--ink-secondary);
+      line-height: 1.8;
+      margin-bottom: 30px;
+      max-width: 56ch;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+
+    .hero-facts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(22, 17, 29, 0.12);
+    }
+
+    @media (max-width: 480px) {
+      .hero-facts {
+        grid-template-columns: 1fr 1fr;
+      }
+      .hero-facts .fact-item:last-child {
+        grid-column: span 2;
+      }
+    }
+
+    .fact-value {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      line-height: 1.15;
+    }
+
+    .fact-label {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+
+    /* Hero Portrait Frame with subtle viewfinder craft */
+    .hero-visual {
+      position: relative;
+      max-width: 440px;
+      width: 100%;
+      margin-inline: auto;
+    }
+
+    .portrait-offset {
+      position: absolute;
+      inset: 18px -14px -18px 18px;
+      border: 1px solid rgba(58, 22, 94, 0.22);
+      background: linear-gradient(155deg, rgba(242, 236, 248, 0.55) 0%, rgba(58, 22, 94, 0.08) 100%);
+      border-radius: var(--radius-sm);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    @media (max-width: 520px) {
+      .portrait-offset {
+        inset: 12px -8px -12px 12px;
+      }
+    }
+
+    .portrait-frame {
+      position: relative;
+      z-index: 1;
+      aspect-ratio: 3 / 4;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--bg-mist);
+      box-shadow: var(--shadow-elevated);
+      border: 1px solid rgba(21, 16, 28, 0.14);
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+      transition: transform 0.9s var(--ease-cinema);
+    }
+
+    .portrait-frame:hover img {
+      transform: scale(1.03);
+    }
+
+    /* Minimal EVF camera corner marks */
+    .evf-corner {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-color: rgba(255, 255, 255, 0.78);
+      border-style: solid;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .evf-tl { top: 14px; left: 14px; border-width: 1.5px 0 0 1.5px; }
+    .evf-tr { top: 14px; right: 14px; border-width: 1.5px 1.5px 0 0; }
+    .evf-bl { bottom: 52px; left: 14px; border-width: 0 0 1.5px 1.5px; }
+    .evf-br { bottom: 52px; right: 14px; border-width: 0 1.5px 1.5px 0; }
+
+    .portrait-meta {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: linear-gradient(180deg, rgba(21, 16, 28, 0) 0%, rgba(21, 16, 28, 0.86) 100%);
+      color: #FAF8FC;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+    }
+
+    .rec-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #D6BCEE;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    /* =========================================================================
+       DUAL ROLE SPOTLIGHT — CAM OPERATOR & COLORIST
+       ========================================================================= */
+    .roles-section {
+      padding-block: clamp(24px, 4vw, 48px) clamp(56px, 7vw, 90px);
+    }
+
+    .roles-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid rgba(58, 22, 94, 0.14);
+      box-shadow: var(--shadow-soft);
+    }
+
+    @media (min-width: 820px) {
+      .roles-split {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .role-panel {
+      padding: clamp(32px, 4.5vw, 56px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .role-panel--light {
+      background: var(--bg-surface);
+      color: var(--ink-secondary);
+    }
+
+    .role-panel--purple {
+      background:
+        radial-gradient(90% 80% at 100% 0%, rgba(142, 107, 180, 0.22) 0%, rgba(43, 16, 70, 0) 65%),
+        linear-gradient(145deg, var(--purple-royal) 0%, var(--purple-obsidian) 100%);
+      color: var(--ink-inverse);
+    }
+
+    .role-num {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      display: block;
+    }
+    .role-panel--light .role-num { color: var(--purple-amethyst); }
+    .role-panel--purple .role-num { color: var(--purple-lilac-light); }
+
+    .role-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3vw, 2.5rem);
+      font-weight: 600;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .role-panel--light .role-title { color: var(--ink-primary); }
+    .role-panel--purple .role-title { color: var(--ink-inverse); }
+
+    .role-desc {
+      font-size: 0.94rem;
+      line-height: 1.75;
+      margin-bottom: 22px;
+      max-width: 46ch;
+    }
+    .role-panel--light .role-desc { color: var(--ink-muted); }
+    .role-panel--purple .role-desc { color: var(--ink-inverse-muted); }
+
+    .role-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+      padding-top: 18px;
+      border-top: 1px solid;
+    }
+    .role-panel--light .role-list { border-color: var(--purple-whisper); }
+    .role-panel--purple .role-list { border-color: rgba(250, 248, 252, 0.16); }
+
+    .role-list li {
+      font-size: 0.85rem;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .role-list li::before {
+      content: '—';
+      font-family: var(--font-mono);
+      flex-shrink: 0;
+    }
+    .role-panel--light .role-list li::before { color: var(--purple-amethyst); }
+    .role-panel--purple .role-list li::before { color: var(--purple-lilac-light); }
+
+    /* =========================================================================
+       COLOR GRADING INTERACTIVE LAB — BEFORE / AFTER SLIDER
+       ========================================================================= */
+    .grading-section {
+      background: var(--bg-mist);
+      padding-block: clamp(64px, 8vw, 110px);
+      border-top: 1px solid var(--purple-whisper);
+      border-bottom: 1px solid var(--purple-whisper);
+    }
+
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: clamp(30px, 4vw, 48px);
+    }
+
+    @media (min-width: 900px) {
+      .section-head--split {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .grade-tabs {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 8px;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .grade-tabs::-webkit-scrollbar { display: none; }
+
+    .grade-tab {
+      flex-shrink: 0;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(58, 22, 94, 0.16);
+      background: rgba(255, 255, 255, 0.65);
+      color: var(--ink-secondary);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s var(--ease-cinema);
+    }
+    .grade-tab:hover {
+      border-color: var(--purple-royal);
+      color: var(--purple-royal);
+    }
+    .grade-tab.is-active {
+      background: var(--purple-obsidian);
+      border-color: var(--purple-obsidian);
+      color: var(--ink-inverse);
+    }
+
+    .compare-shell {
+      background: var(--bg-surface);
+      border-radius: var(--radius-md);
+      padding: clamp(12px, 1.8vw, 20px);
+      border: 1px solid rgba(58, 22, 94, 0.14);
+      box-shadow: var(--shadow-elevated);
+    }
+
+    .compare-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--purple-obsidian);
+      user-select: none;
+      touch-action: pan-y;
+      cursor: ew-resize;
+    }
+
+    .compare-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    .compare-before-wrap {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      clip-path: inset(0 50% 0 0);
+      will-change: clip-path;
+    }
+
+    .compare-handle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: rgba(255, 255, 255, 0.92);
+      transform: translateX(-50%);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .compare-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--purple-obsidian);
+      border: 1.5px solid #FFFFFF;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(21, 16, 28, 0.45);
+    }
+
+    .compare-label {
+      position: absolute;
+      top: 14px;
+      z-index: 3;
+      padding: 5px 11px;
+      border-radius: 3px;
+      background: rgba(21, 16, 28, 0.72);
+      backdrop-filter: blur(6px);
+      color: #FAF8FC;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+    .compare-label--left { left: 14px; }
+    .compare-label--right { right: 14px; background: rgba(58, 22, 94, 0.84); }
+
+    .compare-range {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: ew-resize;
+      z-index: 5;
+      margin: 0;
+    }
+
+    .grade-meta {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding: 22px 6px 8px;
+      border-top: 1px solid var(--bg-mist-strong);
+      margin-top: 18px;
+    }
+
+    @media (min-width: 780px) {
+      .grade-meta {
+        grid-template-columns: 1.3fr 1fr 1fr auto;
+        align-items: center;
+      }
+    }
+
+    .grade-meta-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .grade-meta-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .grade-meta-value {
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+
+    .swatch-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch-chip {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1px solid rgba(21, 16, 28, 0.14);
+    }
+
+    /* =========================================================================
+       ACADEMIC YEARS TIMELINE & PROJECTS
+       ========================================================================= */
+    .journey-section {
+      padding-block: clamp(72px, 9vw, 120px);
+      background: var(--bg-canvas);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 16px 0 24px;
+      border-bottom: 1px solid var(--purple-whisper);
+      margin-bottom: clamp(40px, 5vw, 64px);
+    }
+
+    @media (min-width: 900px) {
+      .filter-bar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 8px;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .filter-group::-webkit-scrollbar { display: none; }
+
+    .filter-chip {
+      flex-shrink: 0;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--purple-whisper);
+      background: var(--bg-surface);
+      font-size: 0.81rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all 0.22s var(--ease-cinema);
+    }
+    .filter-chip:hover {
+      border-color: var(--purple-royal);
+      color: var(--purple-royal);
+    }
+    .filter-chip.is-active {
+      background: var(--purple-royal);
+      border-color: var(--purple-royal);
+      color: var(--ink-inverse);
+    }
+
+    .filter-chip--role.is-active {
+      background: var(--purple-obsidian);
+      border-color: var(--purple-obsidian);
+    }
+
+    .timeline {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(48px, 6vw, 76px);
+    }
+
+    .year-chapter {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      padding-bottom: clamp(36px, 5vw, 56px);
+      border-bottom: 1px solid rgba(58, 22, 94, 0.12);
+    }
+
+    .year-chapter:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    @media (min-width: 960px) {
+      .year-chapter {
+        grid-template-columns: 280px minmax(0, 1fr);
+        gap: 48px;
+      }
+    }
+
+    .year-aside {
+      position: relative;
+    }
+
+    @media (min-width: 960px) {
+      .year-aside-inner {
+        position: sticky;
+        top: calc(var(--nav-height) + 32px);
+      }
+    }
+
+    .year-index {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--purple-amethyst);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .year-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3vw, 2.5rem);
+      font-weight: 600;
+      color: var(--ink-primary);
+      line-height: 1.08;
+      margin-bottom: 6px;
+    }
+
+    .year-period {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-bottom: 16px;
+    }
+
+    .year-summary {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      line-height: 1.68;
+      margin-bottom: 16px;
+    }
+
+    .year-focus-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 14px;
+      border-top: 1px solid var(--purple-whisper);
+    }
+
+    .year-focus-list li {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--ink-secondary);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 680px) {
+      .projects-grid--two {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .project-card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid rgba(58, 22, 94, 0.12);
+      transition: transform 0.35s var(--ease-cinema), box-shadow 0.35s var(--ease-cinema),
+                  border-color 0.35s ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      width: 100%;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-elevated);
+      border-color: rgba(58, 22, 94, 0.3);
+    }
+
+    .project-card--featured {
+      grid-column: 1 / -1;
+    }
+
+    .project-thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: var(--purple-obsidian);
+    }
+
+    .project-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.75s var(--ease-cinema);
+    }
+
+    .project-card:hover .project-thumb img {
+      transform: scale(1.045);
+    }
+
+    .project-ratio {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      padding: 4px 9px;
+      border-radius: 3px;
+      background: rgba(21, 16, 28, 0.72);
+      backdrop-filter: blur(6px);
+      color: #FAF8FC;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+    }
+
+    .project-role-tag {
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      padding: 5px 11px;
+      border-radius: 3px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #FAF8FC;
+      background: rgba(58, 22, 94, 0.88);
+      backdrop-filter: blur(6px);
+    }
+
+    .project-role-tag--cam {
+      background: rgba(21, 16, 28, 0.84);
+    }
+
+    .project-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .project-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .project-title {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      line-height: 1.2;
+    }
+
+    .project-desc {
+      font-size: 0.89rem;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+
+    .project-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--bg-mist-strong);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.79rem;
+    }
+
+    .project-tech {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-secondary);
+    }
+
+    .project-cta {
+      font-weight: 600;
+      color: var(--purple-royal);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    /* Exclusive Obsidian-Plum Showreel Anchor Card inside Year 4 */
+    .reel-banner {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      padding: clamp(28px, 4vw, 40px);
+      border-radius: var(--radius-md);
+      background:
+        radial-gradient(65% 110% at 95% 50%, rgba(142, 107, 180, 0.24) 0%, rgba(21, 16, 28, 0) 68%),
+        var(--purple-obsidian);
+      color: var(--ink-inverse);
+      border: 1px solid rgba(203, 182, 228, 0.18);
+      cursor: pointer;
+      transition: transform 0.35s var(--ease-cinema), box-shadow 0.35s var(--ease-cinema);
+      text-align: left;
+      width: 100%;
+    }
+
+    @media (min-width: 680px) {
+      .reel-banner {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    .reel-banner:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 24px 60px -20px rgba(21, 16, 28, 0.55);
+    }
+
+    .reel-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+      font-weight: 600;
+      line-height: 1.15;
+      margin: 8px 0 8px;
+      color: var(--ink-inverse);
+    }
+
+    .reel-sub {
+      font-size: 0.9rem;
+      color: var(--ink-inverse-muted);
+      max-width: 48ch;
+    }
+
+    .reel-play-circle {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 1px solid rgba(250, 248, 252, 0.4);
+      background: rgba(250, 248, 252, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.28s ease, transform 0.28s var(--ease-cinema);
+    }
+
+    .reel-banner:hover .reel-play-circle {
+      background: var(--purple-royal);
+      border-color: var(--purple-lilac-light);
+      transform: scale(1.06);
+    }
+
+    .empty-state {
+      padding: 48px 24px;
+      text-align: center;
+      border: 1px dashed var(--purple-whisper);
+      border-radius: var(--radius-md);
+      color: var(--ink-muted);
+      background: var(--bg-surface);
+    }
+
+    /* =========================================================================
+       GEAR, SOFTWARE & WORKFLOW MATRIX
+       ========================================================================= */
+    .toolkit-section {
+      background: var(--bg-surface);
+      padding-block: clamp(64px, 8vw, 108px);
+      border-top: 1px solid var(--purple-whisper);
+    }
+
+    .toolkit-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 44px;
+    }
+
+    @media (min-width: 860px) {
+      .toolkit-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 64px;
+      }
+    }
+
+    .toolkit-col-title {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--purple-obsidian);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .toolkit-col-title span {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--purple-amethyst);
+    }
+
+    .spec-table {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .spec-row {
+      display: grid;
+      grid-template-columns: minmax(115px, 0.75fr) minmax(0, 1.25fr);
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--bg-mist-strong);
+      font-size: 0.9rem;
+    }
+
+    .spec-key {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      padding-top: 2px;
+    }
+
+    .spec-val {
+      color: var(--ink-primary);
+      font-weight: 500;
+    }
+
+    .skill-bars {
+      margin-top: 52px;
+      padding-top: 40px;
+      border-top: 1px solid var(--purple-whisper);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px 48px;
+    }
+
+    @media (min-width: 760px) {
+      .skill-bars {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .skill-bar-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--ink-primary);
+      margin-bottom: 8px;
+    }
+
+    .skill-bar-head span:last-child {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--purple-amethyst);
+    }
+
+    .skill-track {
+      height: 4px;
+      width: 100%;
+      background: var(--bg-mist-strong);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .skill-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--purple-royal) 0%, var(--purple-amethyst) 100%);
+      border-radius: 2px;
+      width: 0;
+      transition: width 1s var(--ease-cinema);
+    }
+
+    /* =========================================================================
+       CONTACT & HIRE — SUBTLE OBSIDIAN-PLUM ARCHITECTURAL CLOSING BAND
+       ========================================================================= */
+    .contact-section {
+      background:
+        radial-gradient(65% 75% at 15% 15%, rgba(98, 50, 150, 0.28) 0%, rgba(21, 16, 28, 0) 68%),
+        var(--purple-obsidian);
+      color: var(--ink-inverse);
+      padding-block: clamp(72px, 9vw, 120px) 36px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+      padding-bottom: 64px;
+      border-bottom: 1px solid rgba(250, 248, 252, 0.14);
+    }
+
+    @media (min-width: 920px) {
+      .contact-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 64px;
+        align-items: start;
+      }
+    }
+
+    .contact-heading {
+      font-family: var(--font-display);
+      font-size: clamp(2.15rem, 4.4vw, 3.6rem);
+      font-weight: 600;
+      line-height: 1.08;
+      color: var(--ink-inverse);
+      margin: 14px 0 20px;
+    }
+
+    .contact-heading em {
+      font-style: italic;
+      font-weight: 500;
+      color: var(--purple-lilac-light);
+    }
+
+    .contact-copy {
+      font-size: 0.98rem;
+      color: var(--ink-inverse-muted);
+      max-width: 50ch;
+      line-height: 1.75;
+      margin-bottom: 30px;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+    }
+
+    .social-link {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-inverse-muted);
+      border-bottom: 1px solid transparent;
+      padding-bottom: 2px;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .social-link:hover {
+      color: var(--ink-inverse);
+      border-bottom-color: var(--purple-lilac-light);
+    }
+
+    .contact-card {
+      background: rgba(250, 248, 252, 0.05);
+      border: 1px solid rgba(250, 248, 252, 0.14);
+      border-radius: var(--radius-md);
+      padding: clamp(24px, 3vw, 34px);
+    }
+
+    .contact-card-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      margin-bottom: 18px;
+      color: var(--ink-inverse);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-inverse-muted);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(250, 248, 252, 0.06);
+      border: 1px solid rgba(250, 248, 252, 0.18);
+      color: var(--ink-inverse);
+      font-size: 0.9rem;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .form-control::placeholder {
+      color: rgba(203, 191, 217, 0.52);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--purple-lilac-light);
+      background: rgba(250, 248, 252, 0.1);
+    }
+
+    textarea.form-control {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .site-footer {
+      padding-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: rgba(203, 191, 217, 0.7);
+      letter-spacing: 0.06em;
+    }
+
+    @media (min-width: 680px) {
+      .site-footer {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    /* =========================================================================
+       MODAL — PROJECT CASE STUDY & SHOWREEL
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(21, 16, 28, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(14px, 3vw, 32px);
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      position: relative;
+      width: 100%;
+      max-width: 960px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border-radius: var(--radius-md);
+      box-shadow: 0 36px 90px -20px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(250, 248, 252, 0.18);
+      animation: modalIn 0.35s var(--ease-cinema);
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 10;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(250, 248, 252, 0.35);
+      background: rgba(21, 16, 28, 0.78);
+      color: #FFFFFF;
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease;
+    }
+
+    .modal-close:hover {
+      background: var(--purple-royal);
+    }
+
+    .modal-media {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--purple-obsidian);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .modal-media img,
+    .modal-media iframe {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: 0;
+    }
+
+    .modal-content {
+      padding: clamp(24px, 3.5vw, 40px);
+    }
+
+    .modal-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+      margin-bottom: 12px;
+    }
+
+    .modal-role-badge {
+      padding: 4px 11px;
+      border-radius: 3px;
+      background: var(--purple-royal);
+      color: var(--ink-inverse);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      font-weight: 600;
+      color: var(--ink-primary);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .modal-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      margin-top: 22px;
+    }
+
+    @media (min-width: 760px) {
+      .modal-grid {
+        grid-template-columns: 1.25fr 0.75fr;
+      }
+    }
+
+    .modal-subtitle {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--purple-amethyst);
+      margin-bottom: 8px;
+    }
+
+    .modal-text {
+      font-size: 0.94rem;
+      color: var(--ink-secondary);
+      line-height: 1.75;
+      margin-bottom: 18px;
+    }
+
+    .modal-specs {
+      background: var(--bg-canvas);
+      border: 1px solid var(--purple-whisper);
+      border-radius: var(--radius-sm);
+      padding: 18px;
+    }
+
+    .modal-spec-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--bg-mist-strong);
+      font-size: 0.84rem;
+    }
+    .modal-spec-item:last-child { border-bottom: none; }
+    .modal-spec-k { color: var(--ink-muted); flex-shrink: 0; }
+    .modal-spec-v { color: var(--ink-primary); font-weight: 500; text-align: right; }
+
+    .modal-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 22px;
+      margin-top: 24px;
+      border-top: 1px solid var(--purple-whisper);
+    }
+
+    /* Toast feedback */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--purple-obsidian);
+      color: var(--ink-inverse);
+      border: 1px solid rgba(203, 182, 228, 0.35);
+      padding: 11px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      box-shadow: var(--shadow-elevated);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.3s var(--ease-cinema);
+      z-index: 140;
+    }
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- =======================================================================
+       HEADER
+       ======================================================================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Về đầu trang">
+        <span class="brand-mark" id="brandMark">MK<span>.</span></span>
+        <span class="brand-sub">Cam Op · Colorist</span>
+      </a>
+
+      <ul class="nav-links" aria-label="Điều hướng chính">
+        <li><a href="#gioi-thieu">Giới thiệu</a></li>
+        <li><a href="#chinh-mau">Chỉnh màu</a></li>
+        <li><a href="#hanh-trinh">Hành trình</a></li>
+        <li><a href="#thiet-bi">Thiết bị</a></li>
+        <li><a href="#lien-he">Liên hệ</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#lien-he" class="btn btn-outline btn-sm" id="navCvBtn">Tải CV</a>
+        <a href="#lien-he" class="btn btn-primary btn-sm">Mời phỏng vấn</a>
+      </div>
+
+      <button
+        type="button"
+        class="mobile-toggle"
+        id="mobileToggle"
+        aria-label="Mở menu điều hướng"
+        aria-expanded="false"
+        aria-controls="mobileDrawer"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-drawer" id="mobileDrawer" aria-label="Menu di động">
+    <ul>
+      <li><a class="mobile-link" href="#gioi-thieu">Giới thiệu</a></li>
+      <li><a class="mobile-link" href="#chinh-mau">Chỉnh màu (Before / After)</a></li>
+      <li><a class="mobile-link" href="#hanh-trinh">Hành trình &amp; Sản phẩm</a></li>
+      <li><a class="mobile-link" href="#thiet-bi">Thiết bị &amp; Kỹ năng</a></li>
+      <li><a class="mobile-link" href="#lien-he">Liên hệ tuyển dụng</a></li>
+    </ul>
+    <a href="#lien-he" class="btn btn-primary" style="width:100%;">Mời phỏng vấn / Tải CV</a>
+  </nav>
+
+  <main id="top">
+    <!-- =====================================================================
+         HERO — AVATAR & BIO INTRODUCTION
+         ===================================================================== -->
+    <section class="hero" id="gioi-thieu">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-kicker">
+            <span class="hero-kicker-line" aria-hidden="true"></span>
+            <span class="eyebrow" id="heroEyebrow">PORTFOLIO TUYỂN DỤNG · 2022 — 2026</span>
+          </div>
+
+          <h1 class="hero-name" id="heroName">
+            Nguyễn Minh
+            <span>Khôi.</span>
+          </h1>
+
+          <div class="role-lockup" aria-label="Chuyên môn chính">
+            <span class="role-lockup-item">Camera Operator</span>
+            <span class="role-lockup-divider" aria-hidden="true">&amp;</span>
+            <span class="role-lockup-item accent">Colorist</span>
+          </div>
+
+          <p class="hero-bio" id="heroBio">
+            Sinh viên tốt nghiệp chuyên ngành Quay phim &amp; Hậu kỳ hình ảnh tại TP. Hồ Chí Minh.
+            Tôi xây dựng cảm xúc thị giác bằng kỷ luật khung hình trên set và chiều sâu màu sắc
+            chuẩn điện ảnh trong DaVinci Resolve — hướng tới vị trí Camera Operator / Colorist
+            tại các Production House, Agency và Post-Production Studio.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#hanh-trinh" class="btn btn-primary">
+              <span>Xem hành trình từng năm</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <polyline points="19 12 12 19 5 12"></polyline>
+              </svg>
+            </a>
+            <button type="button" class="btn btn-outline" id="heroReelBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="6 4 20 12 6 20 6 4"></polygon>
+              </svg>
+              <span>Xem Showreel 2026</span>
+            </button>
+          </div>
+
+          <div class="hero-facts" id="heroFacts"></div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="portrait-offset" aria-hidden="true"></div>
+          <div class="portrait-frame">
+            <span class="evf-corner evf-tl" aria-hidden="true"></span>
+            <span class="evf-corner evf-tr" aria-hidden="true"></span>
+            <span class="evf-corner evf-bl" aria-hidden="true"></span>
+            <span class="evf-corner evf-br" aria-hidden="true"></span>
+            <img
+              id="heroAvatar"
+              src="assets/hero-portrait.jpg"
+              alt="Chân dung Nguyễn Minh Khôi — Camera Operator và Colorist"
+              width="864"
+              height="1152"
+            />
+            <div class="portrait-meta">
+              <span><span class="rec-dot" aria-hidden="true"></span>REC · 24.000 FPS</span>
+              <span id="heroLocationTag">S-LOG3 · TP. HCM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         DUAL ROLE EMPHASIS — CAM OPERATOR & COLORIST
+         ===================================================================== -->
+    <section class="roles-section" aria-label="Hai vai trò trọng tâm">
+      <div class="container">
+        <div class="roles-split reveal">
+          <article class="role-panel role-panel--light">
+            <div>
+              <span class="role-num">01 / On-Set Craft</span>
+              <h2 class="role-title">Camera Operator</h2>
+              <p class="role-desc">
+                Tập trung vào bố cục có chủ đích, kiểm soát chuyển động máy mượt mà và phơi sáng
+                chính xác trên profile Log ngay từ hiện trường để đảm bảo chất lượng hình ảnh
+                bền vững ở khâu hậu kỳ.
+              </p>
+            </div>
+            <ul class="role-list">
+              <li>Quay cầm tay (Handheld), Gimbal &amp; bố cục khung hình điện ảnh</li>
+              <li>Phối hợp ánh sáng, tỉ lệ tương phản &amp; Exposure theo waveform</li>
+              <li>Linh hoạt cho TVC, Music Video, Fashion Film &amp; Phim tài liệu</li>
+            </ul>
+          </article>
+
+          <article class="role-panel role-panel--purple">
+            <div>
+              <span class="role-num">02 / Post-Production Craft</span>
+              <h2 class="role-title">Colorist</h2>
+              <p class="role-desc">
+                Chuyên sâu Node-based Color Grading trên DaVinci Resolve Studio — cân bằng shot
+                đồng nhất, tôn trọng sắc độ da người tự nhiên và kiến tạo Look độc quyền phù hợp
+                tinh thần thương hiệu.
+              </p>
+            </div>
+            <ul class="role-list">
+              <li>Color Management chuẩn ACEScct &amp; DaVinci Wide Gamut (DWG)</li>
+              <li>Tạo Show-LUT, Halation, Film Grain &amp; tách màu sáng tạo</li>
+              <li>Xuất file master sạch cho YouTube, Social, Cinema Rec.709 / P3</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         INTERACTIVE BEFORE / AFTER COLOR GRADING SLIDER
+         ===================================================================== -->
+    <section class="grading-section" id="chinh-mau">
+      <div class="container">
+        <div class="section-head section-head--split reveal">
+          <div>
+            <span class="eyebrow">Color Grading Lab</span>
+            <h2 class="section-heading" style="margin-top:10px;">
+              Trước &amp; sau <em>chỉnh màu.</em>
+            </h2>
+          </div>
+          <p class="section-desc">
+            Kéo thanh trượt giữa hai lớp để đối chiếu footage S-Log3 nguyên bản và bản Color
+            Grade hoàn thiện trên DaVinci Resolve.
+          </p>
+        </div>
+
+        <div class="grade-tabs" role="tablist" aria-label="Chọn mẫu so sánh màu" id="gradeTabs"></div>
+
+        <div class="compare-shell reveal">
+          <div class="compare-stage" id="compareStage">
+            <img id="gradeAfterImg" class="compare-img" src="assets/grade-mv-after.jpg" alt="Khung hình đã chỉnh màu hoàn thiện" />
+            <div class="compare-before-wrap" id="compareBeforeWrap">
+              <img id="gradeBeforeImg" class="compare-img" src="assets/grade-mv-before.jpg" alt="Khung hình S-Log3 chưa chỉnh màu" />
+            </div>
+            <span class="compare-label compare-label--left">Before · S-Log3 Flat</span>
+            <span class="compare-label compare-label--right">After · Graded Rec.709</span>
+            <div class="compare-handle" id="compareHandle" aria-hidden="true">
+              <div class="compare-knob">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 18 3 12 9 6"></polyline>
+                  <polyline points="15 6 21 12 15 18"></polyline>
+                </svg>
+              </div>
+            </div>
+            <input
+              type="range"
+              min="0"
+              max="100"
+              value="50"
+              class="compare-range"
+              id="compareRange"
+              aria-label="Thanh trượt so sánh trước và sau chỉnh màu"
+            />
+          </div>
+
+          <div class="grade-meta">
+            <div>
+              <div class="grade-meta-label">Dự án tham chiếu</div>
+              <div class="grade-meta-title" id="gradeMetaTitle">Vũ Điệu Tím Đêm</div>
+            </div>
+            <div>
+              <div class="grade-meta-label">Pipeline màu</div>
+              <div class="grade-meta-value mono" id="gradeMetaPipeline">S-Log3 → DWG → Rec.709</div>
+            </div>
+            <div>
+              <div class="grade-meta-label">Xử lý trọng tâm</div>
+              <div class="grade-meta-value" id="gradeMetaFocus">Velvet Violet · Obsidian Black</div>
+            </div>
+            <div>
+              <div class="grade-meta-label">Bảng màu</div>
+              <div class="swatch-strip" id="gradeSwatches"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         YEAR-BY-YEAR ACADEMIC JOURNEY & PROJECTS
+         ===================================================================== -->
+    <section class="journey-section" id="hanh-trinh">
+      <div class="container">
+        <div class="section-head section-head--split reveal">
+          <div>
+            <span class="eyebrow">Hành trình đào tạo &amp; sản phẩm</span>
+            <h2 class="section-heading" style="margin-top:10px;">
+              Từng năm học, <em>từng dấu ấn.</em>
+            </h2>
+          </div>
+          <p class="section-desc">
+            Quá trình trưởng thành qua 4 năm học cùng các dự án tiêu biểu ở vai trò
+            Camera Operator và Colorist. Nhấn vào từng tác phẩm để xem chi tiết kỹ thuật.
+          </p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-group" id="yearFilterGroup" role="group" aria-label="Lọc theo năm học"></div>
+          <div class="filter-group" id="roleFilterGroup" role="group" aria-label="Lọc theo vai trò"></div>
+        </div>
+
+        <div class="timeline" id="timelineContainer"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TOOLKIT — CAMERA GEAR, COLOR SUITE & COMPETENCIES
+         ===================================================================== -->
+    <section class="toolkit-section" id="thiet-bi">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Thiết bị · Phần mềm · Năng lực</span>
+          <h2 class="section-heading" style="margin-top:10px;">
+            Hệ sinh thái <em>làm nghề.</em>
+          </h2>
+        </div>
+
+        <div class="toolkit-grid reveal" id="toolkitGrid"></div>
+        <div class="skill-bars reveal" id="skillBars"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         CONTACT & HIRE
+         ===================================================================== -->
+    <section class="contact-section" id="lien-he">
+      <div class="container">
+        <div class="contact-grid">
+          <div>
+            <span class="eyebrow eyebrow-light">Sẵn sàng nhận việc · Full-time / Freelance</span>
+            <h2 class="contact-heading">
+              Cùng tạo nên <em>khung hình</em> đáng nhớ.
+            </h2>
+            <p class="contact-copy">
+              Tôi đang tìm kiếm cơ hội làm việc chính thức hoặc cộng tác dự án ở vị trí
+              <strong>Camera Operator</strong>, <strong>Assistant Camera</strong> hoặc
+              <strong>Junior Colorist</strong> tại TP. Hồ Chí Minh và hình thức Remote.
+            </p>
+
+            <div class="contact-actions">
+              <button type="button" class="btn btn-ghost-light" id="copyEmailBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span id="contactEmailText">minhkhoi.cine@gmail.com</span>
+              </button>
+              <a href="#" class="btn btn-primary" id="downloadCvBtn">Tải CV (PDF)</a>
+            </div>
+
+            <div class="social-row" id="socialLinks"></div>
+          </div>
+
+          <form class="contact-card" id="quickContactForm">
+            <h3 class="contact-card-title">Gửi lời mời trao đổi nhanh</h3>
+            <div class="form-group">
+              <label class="form-label" for="senderName">Tên / Đơn vị tuyển dụng</label>
+              <input class="form-control" id="senderName" type="text" placeholder="VD: Studio ABC / Chị Lan HR" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="senderRole">Vị trí / Dự án quan tâm</label>
+              <select class="form-control" id="senderRole">
+                <option value="Camera Operator (Full-time)">Camera Operator (Full-time)</option>
+                <option value="Colorist (Full-time / Remote)">Colorist (Full-time / Remote)</option>
+                <option value="Cộng tác Freelance (Quay + Chỉnh màu)">Cộng tác Freelance (Quay + Chỉnh màu)</option>
+                <option value="Thực tập / Assistant Camera">Thực tập / Assistant Camera</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="senderMsg">Nội dung ngắn</label>
+              <textarea class="form-control" id="senderMsg" placeholder="Thời gian phỏng vấn, mô tả ngắn về team hoặc dự án..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-ghost-light" style="width:100%;">Mở ứng dụng Email để gửi</button>
+          </form>
+        </div>
+
+        <footer class="site-footer">
+          <div id="footerCopyright">© 2026 Nguyễn Minh Khôi — Camera Operator &amp; Colorist.</div>
+          <div>Sẵn sàng triển khai trên GitHub Pages · Handcrafted Monograph</div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       PROJECT / SHOWREEL MODAL
+       ======================================================================= -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Đóng cửa sổ">&times;</button>
+      <div class="modal-media" id="modalMedia"></div>
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- =======================================================================
+       DATA CONFIG & INTERACTIVE LOGIC
+       Bạn chỉ cần chỉnh sửa thông tin thật trong khối PORTFOLIO_DATA bên dưới!
+       ======================================================================= -->
+  <script>
+    const PORTFOLIO_DATA = {
+      profile: {
+        monogram: 'MK',
+        nameFirst: 'Nguyễn Minh',
+        nameLast: 'Khôi.',
+        eyebrow: 'PORTFOLIO TUYỂN DỤNG · 2022 — 2026',
+        locationTag: 'S-LOG3 · TP. HCM',
+        avatar: 'assets/hero-portrait.jpg',
+        bio:
+          'Sinh viên tốt nghiệp chuyên ngành Quay phim & Hậu kỳ hình ảnh tại TP. Hồ Chí Minh. ' +
+          'Tôi xây dựng cảm xúc thị giác bằng kỷ luật khung hình trên set và chiều sâu màu sắc ' +
+          'chuẩn điện ảnh trong DaVinci Resolve — hướng tới vị trí Camera Operator và Colorist ' +
+          'tại các Production House, Agency và Post-Production Studio.',
+        email: 'minhkhoi.cine@gmail.com',
+        phone: '0909 000 000',
+        cvUrl: '#lien-he', // Dán link Google Drive / file cv.pdf trong repo GitHub vào đây
+        showreel: {
+          title: 'Showreel 2026 — Camera Operator & Colorist',
+          duration: '01:45',
+          resolution: '4K · 2.39:1',
+          embedUrl: '', // VD: 'https://www.youtube.com/embed/VIDEO_ID' hoặc Vimeo embed
+          externalUrl: 'https://vimeo.com',
+          cover: 'assets/proj-y3-perfume.jpg',
+          description:
+            'Bản cắt tổng hợp những khung hình và bảng màu nổi bật nhất qua 4 năm học: ' +
+            'gồm TVC thương mại, Music Video sân khấu, phim tài liệu và đồ án tốt nghiệp.',
+          specs: [
+            ['Vai trò', 'Camera Operator & Colorist'],
+            ['Thời lượng', '01 phút 45 giây'],
+            ['Định dạng', '4K DCI · 24fps · 2.39:1'],
+            ['Hệ màu', 'S-Log3 / DWG / Rec.709'],
+            ['Phần mềm', 'DaVinci Resolve Studio 19'],
+          ],
+        },
+        facts: [
+          { value: '4 Năm', label: 'Đào tạo chuyên ngành & dự án thực tế' },
+          { value: '15+', label: 'Sản phẩm phim ngắn, MV & TVC' },
+          { value: '2026', label: 'Sẵn sàng Full-time / Freelance' },
+        ],
+        socials: [
+          { label: 'Vimeo', url: 'https://vimeo.com' },
+          { label: 'YouTube', url: 'https://youtube.com' },
+          { label: 'Behance', url: 'https://behance.net' },
+          { label: 'Instagram', url: 'https://instagram.com' },
+          { label: 'LinkedIn', url: 'https://linkedin.com' },
+        ],
+      },
+
+      gradingComparisons: [
+        {
+          id: 'mv',
+          label: '01 · Sân khấu / MV',
+          title: 'Vũ Điệu Tím Đêm',
+          pipeline: 'S-Log3 → DWG → Rec.709',
+          focus: 'Tím hoàng gia · Nền đen sâu obsidian',
+          before: 'assets/grade-mv-before.jpg',
+          after: 'assets/grade-mv-after.jpg',
+          swatches: ['#120E18', '#3B1E5C', '#8966B3', '#E8E0F0'],
+        },
+        {
+          id: 'perfume',
+          label: '02 · TVC Thương mại',
+          title: 'Aura Atelier — Nước Hoa Đêm',
+          pipeline: 'S-Log3 → ACEScct → Rec.709',
+          focus: 'Tách khối thủy tinh · Đá cẩm thạch sạch',
+          before: 'assets/grade-perfume-before.jpg',
+          after: 'assets/grade-perfume-after.jpg',
+          swatches: ['#1B1721', '#5D318B', '#B69CD4', '#F4F2F6'],
+        },
+        {
+          id: 'pottery',
+          label: '03 · Phim tài liệu / Da người',
+          title: 'Gốm Bát Tràng — Lặng',
+          pipeline: 'LogC3 → Film Print 2383',
+          focus: 'Giữ sắc da ấm · Shadow lạnh tím nhẹ',
+          before: 'assets/grade-pottery-before.jpg',
+          after: 'assets/grade-pottery-after.jpg',
+          swatches: ['#1E1A22', '#5A4A44', '#A88C7A', '#E6DED3'],
+        },
+      ],
+
+      academicYears: [
+        {
+          id: 'nam-1',
+          index: 'NĂM HỌC 01',
+          title: 'Năm Nhất',
+          period: '2022 — 2023',
+          summary:
+            'Xây dựng tư duy khung hình cơ bản, hiểu sâu mối quan hệ giữa ánh sáng tự nhiên, ' +
+            'khẩu độ, tương phản và bước đầu làm quen với lý thuyết màu sắc trên DaVinci Resolve.',
+          focus: ['Bố cục & Ngôn ngữ hình ảnh', 'Chiếu sáng 3 điểm cơ bản', 'Scopes & Cân bằng trắng'],
+        },
+        {
+          id: 'nam-2',
+          index: 'NĂM HỌC 02',
+          title: 'Năm Hai',
+          period: '2023 — 2024',
+          summary:
+            'Chuyển dịch sang kể chuyện thực địa với phim tài liệu ngắn. Rèn luyện phản xạ ' +
+            'bắt khoảnh khắc, vận hành handheld ổn định và bảo toàn sắc độ da người tự nhiên.',
+          focus: ['Quay tài liệu & Handheld', 'Tối ưu Exposure trên Log', 'Shot Matching theo scene'],
+        },
+        {
+          id: 'nam-3',
+          index: 'NĂM HỌC 03',
+          title: 'Năm Ba',
+          period: '2024 — 2025',
+          summary:
+            'Làm việc cùng ekip sân khấu và đạo diễn nghệ thuật để kiểm soát chuyển động gimbal, ' +
+            'đèn volumetric và thiết lập pipeline Node-based Look Development cho Music Video.',
+          focus: ['Gimbal & Movement Sync', 'Node Tree & Power Windows', 'Halation & Film Grain'],
+        },
+        {
+          id: 'nam-4',
+          index: 'NĂM HỌC 04',
+          title: 'Năm Tư & Tốt Nghiệp',
+          period: '2025 — 2026',
+          summary:
+            'Hoàn thiện tiêu chuẩn sản xuất thương mại (TVC) và đồ án tốt nghiệp. Sẵn sàng ' +
+            'đảm nhiệm độc lập từ khâu test máy, quay chính đến hậu kỳ chỉnh màu bàn giao.',
+          focus: ['Commercial Macro Rigging', 'ACEScct / DWG Workflow', 'Delivery Rec.709 / P3'],
+        },
+      ],
+
+      projects: [
+        {
+          id: 'y1-study',
+          yearId: 'nam-1',
+          roleKey: 'colorist',
+          roleLabel: 'Colorist',
+          category: 'Color Study',
+          title: 'Tĩnh Vật & Sắc Tối',
+          ratio: '16:9',
+          image: 'assets/proj-y1-study.jpg',
+          summary:
+            'Chuỗi bài tập nghiên cứu chuyển sắc từ trắng ngà sang vùng tối tím trầm, kiểm soát highlight trên chất liệu kính và gốm.',
+          techLine: 'DaVinci Resolve · Color Study',
+          duration: '01:10',
+          camera: 'BMPCC 6K Pro',
+          lens: '50mm Prime T1.5',
+          pipeline: 'BRAW → Rec.709',
+          software: 'DaVinci Resolve 18',
+          creativeNote:
+            'Mục tiêu là giữ trọn chi tiết cánh lan trắng trong vùng sáng mạnh, đồng thời tạo chiều sâu bóng đổ ' +
+            'pha sắc tím khói tinh tế thay vì chuyển đen đục đơn thuần.',
+          outcome: 'Đạt điểm 9.4/10 học phần Màu sắc & Ánh sáng Điện ảnh.',
+          videoEmbedUrl: '',
+        },
+        {
+          id: 'y1-morning',
+          yearId: 'nam-1',
+          roleKey: 'cam',
+          roleLabel: 'Cam Operator',
+          category: 'Phim ngắn',
+          title: 'Nhịp Thở Phố Sớm',
+          ratio: '16:9',
+          image: 'assets/proj-y1-morning.jpg',
+          summary:
+            'Phim ngắn quan sát buổi bình minh phố cũ, ưu tiên đường dẫn thị giác và sương lạnh tự nhiên lúc 5 giờ sáng.',
+          techLine: 'Sony FX3 · 35mm f/1.4',
+          duration: '04:20',
+          camera: 'Sony FX3',
+          lens: '35mm G-Master',
+          pipeline: 'S-Log3.Cine',
+          software: 'DaVinci Resolve · Premiere',
+          creativeNote:
+            'Chọn góc máy thấp có trục đối xứng giữa hai dãy kiến trúc Pháp cổ. Chỉ dùng ánh sáng trời sương mù ' +
+            'tự nhiên và hạn chế tối đa chuyển động máy để tạo nhịp thở cô đọng.',
+          outcome: 'Chiếu giới thiệu tại đêm phim sinh viên Khoa Truyền thông.',
+          videoEmbedUrl: '',
+        },
+        {
+          id: 'y2-pottery',
+          yearId: 'nam-2',
+          roleKey: 'cam',
+          roleLabel: 'Cam Operator',
+          category: 'Phim tài liệu',
+          title: 'Gốm Bát Tràng — Lặng',
+          ratio: '16:9',
+          image: 'assets/proj-y2-pottery.jpg',
+          summary:
+            'Ghi lại nhịp lao động thủ công của nghệ nhân qua các cú cận chất liệu đất ướt, bàn tay và nguồn sáng cửa sổ.',
+          techLine: 'Sony FX6 · 50mm Prime',
+          duration: '08:15',
+          camera: 'Sony FX6',
+          lens: 'Sigma Cine 50mm T1.5',
+          pipeline: 'S-Log3 · 10-bit 4:2:2',
+          software: 'DaVinci Resolve Studio',
+          creativeNote:
+            'Dùng tripod kết hợp handheld sát chủ thể để cảm nhận nhịp xoay bàn gốm. Giữ nguyên key light cửa sổ ' +
+            'bên trái khung hình và che bớt ánh sáng phụ nhằm tôn khối nếp tay nghệ nhân.',
+          outcome: 'Top 5 Phim tài liệu ngắn xuất sắc cấp trường 2024.',
+          videoEmbedUrl: '',
+        },
+        {
+          id: 'y3-mv',
+          yearId: 'nam-3',
+          roleKey: 'both',
+          roleLabel: 'Cam Op & Colorist',
+          category: 'Music Video',
+          title: 'Vũ Điệu Tím Đêm',
+          ratio: '2.39:1',
+          image: 'assets/proj-y2-mv.jpg',
+          summary:
+            'Performance MV quay ở tốc độ 60fps trên sân khấu hộp đen, kết hợp luồng sáng tím hoàng gia và lụa trắng bay.',
+          techLine: 'FX6 · RS4 Pro · DWG',
+          duration: '03:48',
+          camera: 'Sony FX6 + Gimbal RS4 Pro',
+          lens: 'Sirui Anamorphic 50mm',
+          pipeline: 'S-Log3 → DWG → Rec.709',
+          software: 'DaVinci Resolve Studio 19',
+          creativeNote:
+            'Đảm nhiệm đồng thời vận hành gimbal theo nhịp biên đạo và chỉnh màu hậu kỳ. Dựng Power Window bám chủ thể ' +
+            'để tà lụa trắng nổi bật trên nền obsidian, giữ sắc tím sang trọng không bị bệt neon.',
+          outcome: 'Đạt hơn 42.000 lượt xem tự nhiên trên YouTube & Vimeo.',
+          videoEmbedUrl: '',
+        },
+        {
+          id: 'y4-perfume',
+          yearId: 'nam-4',
+          roleKey: 'both',
+          roleLabel: 'Cam Op & Colorist',
+          category: 'TVC / Đồ án tốt nghiệp',
+          title: 'Aura Atelier — Nước Hoa Đêm',
+          ratio: '16:9',
+          image: 'assets/proj-y3-perfume.jpg',
+          summary:
+            'TVC Spec Commercial & Đồ án tốt nghiệp khai thác độ phản xạ thủy tinh, đá marble trắng và dải lụa tím chuyển động chậm.',
+          techLine: 'FX6 · 85mm Macro · ACES',
+          duration: '00:45',
+          camera: 'Sony FX6 (120fps slow-mo)',
+          lens: '85mm Macro Cinema',
+          pipeline: 'S-Log3 → ACEScct → Rec.709',
+          software: 'DaVinci Resolve Studio 19',
+          creativeNote:
+            'Thiết kế setup đèn soft overhead kết hợp negative fill hai bên để khắc nét đường cong chai nước hoa. ' +
+            'Trong Resolve, xử lý Hue vs Hue và tách highlight lạnh giúp dải lụa tím hòa quyện sang trọng với nền trắng đen.',
+          outcome: 'Đồ án tốt nghiệp loại Xuất sắc · Điểm Hội đồng 9.6/10.',
+          videoEmbedUrl: '',
+        },
+      ],
+
+      toolkit: [
+        {
+          title: 'Quay phim & Thiết bị On-Set',
+          subtitle: 'Camera Dept',
+          rows: [
+            ['Camera Body', 'Sony FX6, Sony FX3, BMPCC 6K Pro'],
+            ['Ống kính', 'Prime 35 / 50 / 85mm, Anamorphic 50mm'],
+            ['Ổn định máy', 'DJI RS4 Pro, Tripod Fluid Head, Shoulder Rig'],
+            ['Hỗ trợ Set', 'Matte Box, VND Filter, Wireless Monitor, Follow Focus'],
+            ['Kỹ thuật', 'S-Log3, BRAW, Waveform, False Color, Multi-cam Sync'],
+          ],
+        },
+        {
+          title: 'Hậu kỳ & Chỉnh màu',
+          subtitle: 'Color Dept',
+          rows: [
+            ['Phần mềm chính', 'DaVinci Resolve Studio 19 (Node-based)'],
+            ['Color Space', 'ACEScct, DaVinci Wide Gamut (DWG), CST'],
+            ['Kỹ thuật sâu', 'Shot Matching, Skin-Tone Isolation, Power Windows'],
+            ['Film Look Dev', 'Show-LUT, Halation, Film Grain 16mm/35mm, Split-tone'],
+            ['Bổ trợ & Giao file', 'Premiere Pro, After Effects, Rec.709 / P3 Delivery'],
+          ],
+        },
+      ],
+
+      skills: [
+        { name: 'Camera Operating (Framing & Movement)', level: 92 },
+        { name: 'Color Grading & Look Development (DaVinci)', level: 95 },
+        { name: 'Lighting & Exposure Discipline (Log)', level: 88 },
+        { name: 'Visual Storytelling & Pacing', level: 86 },
+      ],
+    };
+
+    /* -----------------------------------------------------------------------
+       UTILITIES & STATE
+       ----------------------------------------------------------------------- */
+    let activeYearFilter = 'all';
+    let activeRoleFilter = 'all';
+    let activeModalProjectIndex = -1;
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('is-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('is-visible'), 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /* -----------------------------------------------------------------------
+       HYDRATE PROFILE & HERO
+       ----------------------------------------------------------------------- */
+    function initProfile() {
+      const p = PORTFOLIO_DATA.profile;
+      document.getElementById('brandMark').innerHTML = `${escapeHtml(p.monogram)}<span>.</span>`;
+      document.getElementById('heroEyebrow').textContent = p.eyebrow;
+      document.getElementById('heroName').innerHTML = `${escapeHtml(p.nameFirst)} <span>${escapeHtml(p.nameLast)}</span>`;
+      document.getElementById('heroBio').textContent = p.bio;
+      document.getElementById('heroAvatar').src = p.avatar;
+      document.getElementById('heroLocationTag').textContent = p.locationTag;
+      document.getElementById('contactEmailText').textContent = p.email;
+      document.getElementById('footerCopyright').textContent = `© 2026 ${p.nameFirst} ${p.nameLast.replace('.', '')} — Camera Operator & Colorist.`;
+
+      const cvBtn = document.getElementById('downloadCvBtn');
+      const navCvBtn = document.getElementById('navCvBtn');
+      if (p.cvUrl && p.cvUrl !== '#lien-he') {
+        cvBtn.href = p.cvUrl;
+        cvBtn.target = '_blank';
+        cvBtn.rel = 'noopener noreferrer';
+        navCvBtn.href = p.cvUrl;
+        navCvBtn.target = '_blank';
+        navCvBtn.rel = 'noopener noreferrer';
+      } else {
+        cvBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          showToast('Hãy thay link file CV PDF trong biến PORTFOLIO_DATA.profile.cvUrl');
+        });
+      }
+
+      document.getElementById('heroFacts').innerHTML = p.facts
+        .map(
+          (f) => `
+          <div class="fact-item">
+            <div class="fact-value">${escapeHtml(f.value)}</div>
+            <div class="fact-label">${escapeHtml(f.label)}</div>
+          </div>`
+        )
+        .join('');
+
+      document.getElementById('socialLinks').innerHTML = p.socials
+        .map(
+          (s) =>
+            `<a class="social-link" href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.label)}</a>`
+        )
+        .join('');
+    }
+
+    /* -----------------------------------------------------------------------
+       BEFORE / AFTER COLOR GRADING SLIDER
+       ----------------------------------------------------------------------- */
+    function initGradingLab() {
+      const tabsEl = document.getElementById('gradeTabs');
+      const beforeWrap = document.getElementById('compareBeforeWrap');
+      const handle = document.getElementById('compareHandle');
+      const range = document.getElementById('compareRange');
+      const beforeImg = document.getElementById('gradeBeforeImg');
+      const afterImg = document.getElementById('gradeAfterImg');
+      const titleEl = document.getElementById('gradeMetaTitle');
+      const pipeEl = document.getElementById('gradeMetaPipeline');
+      const focusEl = document.getElementById('gradeMetaFocus');
+      const swatchEl = document.getElementById('gradeSwatches');
+
+      function applySplit(val) {
+        const clamped = Math.max(0, Math.min(100, Number(val)));
+        beforeWrap.style.clipPath = `inset(0 ${100 - clamped}% 0 0)`;
+        handle.style.left = `${clamped}%`;
+        range.value = clamped;
+      }
+
+      function selectPreset(index) {
+        const item = PORTFOLIO_DATA.gradingComparisons[index];
+        if (!item) return;
+        beforeImg.src = item.before;
+        afterImg.src = item.after;
+        beforeImg.alt = `${item.title} — footage S-Log3 chưa chỉnh màu`;
+        afterImg.alt = `${item.title} — bản đã chỉnh màu hoàn thiện`;
+        titleEl.textContent = item.title;
+        pipeEl.textContent = item.pipeline;
+        focusEl.textContent = item.focus;
+        swatchEl.innerHTML = item.swatches
+          .map((hex) => `<span class="swatch-chip" style="background:${hex}" title="${hex}"></span>`)
+          .join('');
+        tabsEl.querySelectorAll('.grade-tab').forEach((btn, idx) => {
+          btn.classList.toggle('is-active', idx === index);
+          btn.setAttribute('aria-selected', idx === index ? 'true' : 'false');
+        });
+        applySplit(50);
+      }
+
+      tabsEl.innerHTML = PORTFOLIO_DATA.gradingComparisons
+        .map(
+          (item, i) =>
+            `<button type="button" role="tab" class="grade-tab ${i === 0 ? 'is-active' : ''}" data-grade-idx="${i}" aria-selected="${i === 0}">${escapeHtml(item.label)}</button>`
+        )
+        .join('');
+
+      tabsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-grade-idx]');
+        if (btn) selectPreset(Number(btn.dataset.gradeIdx));
+      });
+
+      range.addEventListener('input', (e) => applySplit(e.target.value));
+      PORTFOLIO_DATA.gradingComparisons.forEach((item) => {
+        const imgB = new Image();
+        imgB.src = item.before;
+        const imgA = new Image();
+        imgA.src = item.after;
+      });
+      selectPreset(0);
+    }
+
+    /* -----------------------------------------------------------------------
+       ACADEMIC YEARS TIMELINE & FILTERS
+       ----------------------------------------------------------------------- */
+    function initFilters() {
+      const yearGroup = document.getElementById('yearFilterGroup');
+      const roleGroup = document.getElementById('roleFilterGroup');
+
+      const yearBtns = [
+        { id: 'all', label: 'Tất cả năm' },
+        ...PORTFOLIO_DATA.academicYears.map((y) => ({ id: y.id, label: y.title })),
+      ];
+      yearGroup.innerHTML = yearBtns
+        .map(
+          (y) =>
+            `<button type="button" class="filter-chip ${y.id === activeYearFilter ? 'is-active' : ''}" data-year="${y.id}">${escapeHtml(y.label)}</button>`
+        )
+        .join('');
+
+      const roleBtns = [
+        { id: 'all', label: 'Mọi vai trò' },
+        { id: 'cam', label: 'Cam Operator' },
+        { id: 'colorist', label: 'Colorist' },
+      ];
+      roleGroup.innerHTML = roleBtns
+        .map(
+          (r) =>
+            `<button type="button" class="filter-chip filter-chip--role ${r.id === activeRoleFilter ? 'is-active' : ''}" data-role="${r.id}">${escapeHtml(r.label)}</button>`
+        )
+        .join('');
+
+      yearGroup.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-year]');
+        if (!btn) return;
+        activeYearFilter = btn.dataset.year;
+        yearGroup.querySelectorAll('.filter-chip').forEach((b) =>
+          b.classList.toggle('is-active', b.dataset.year === activeYearFilter)
+        );
+        renderTimeline();
+      });
+
+      roleGroup.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-role]');
+        if (!btn) return;
+        activeRoleFilter = btn.dataset.role;
+        roleGroup.querySelectorAll('.filter-chip').forEach((b) =>
+          b.classList.toggle('is-active', b.dataset.role === activeRoleFilter)
+        );
+        renderTimeline();
+      });
+    }
+
+    function matchesRole(project, roleFilter) {
+      if (roleFilter === 'all') return true;
+      if (project.roleKey === 'both') return true;
+      return project.roleKey === roleFilter;
+    }
+
+    function renderTimeline() {
+      const container = document.getElementById('timelineContainer');
+      const yearsToRender = PORTFOLIO_DATA.academicYears.filter(
+        (y) => activeYearFilter === 'all' || y.id === activeYearFilter
+      );
+
+      let html = '';
+      let visibleCount = 0;
+
+      yearsToRender.forEach((year) => {
+        const yearProjects = PORTFOLIO_DATA.projects.filter(
+          (p) => p.yearId === year.id && matchesRole(p, activeRoleFilter)
+        );
+        const isLastYear = year.id === 'nam-4';
+        if (yearProjects.length === 0 && !isLastYear) return;
+        if (yearProjects.length === 0 && activeRoleFilter !== 'all' && !isLastYear) return;
+        visibleCount += yearProjects.length;
+
+        const gridClass = yearProjects.length >= 2 ? 'projects-grid projects-grid--two' : 'projects-grid';
+        const cardsHtml = yearProjects
+          .map((proj) => {
+            const globalIndex = PORTFOLIO_DATA.projects.findIndex((p) => p.id === proj.id);
+            const tagClass = proj.roleKey === 'cam' ? 'project-role-tag project-role-tag--cam' : 'project-role-tag';
+            return `
+              <button type="button" class="project-card" data-project-idx="${globalIndex}">
+                <div class="project-thumb">
+                  <img src="${escapeHtml(proj.image)}" alt="${escapeHtml(proj.title)}" />
+                  <span class="${tagClass}">${escapeHtml(proj.roleLabel)}</span>
+                  <span class="project-ratio">${escapeHtml(proj.ratio)}</span>
+                </div>
+                <div class="project-body">
+                  <div class="project-meta-row">
+                    <span>${escapeHtml(proj.category)}</span>
+                    <span>${escapeHtml(proj.duration)}</span>
+                  </div>
+                  <h3 class="project-title">${escapeHtml(proj.title)}</h3>
+                  <p class="project-desc">${escapeHtml(proj.summary)}</p>
+                  <div class="project-footer">
+                    <span class="project-tech">${escapeHtml(proj.techLine)}</span>
+                    <span class="project-cta">Chi tiết →</span>
+                  </div>
+                </div>
+              </button>`;
+          })
+          .join('');
+
+        const reelHtml = isLastYear
+          ? `
+            <button type="button" class="reel-banner" id="timelineReelBtn">
+              <div>
+                <span class="eyebrow eyebrow-light">Tổng hợp · ${escapeHtml(PORTFOLIO_DATA.profile.showreel.duration)} · ${escapeHtml(PORTFOLIO_DATA.profile.showreel.resolution)}</span>
+                <h3 class="reel-title">${escapeHtml(PORTFOLIO_DATA.profile.showreel.title)}</h3>
+                <p class="reel-sub">${escapeHtml(PORTFOLIO_DATA.profile.showreel.description)}</p>
+              </div>
+              <div class="reel-play-circle" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="#FAF8FC">
+                  <polygon points="7 4 21 12 7 20 7 4"></polygon>
+                </svg>
+              </div>
+            </button>`
+          : '';
+
+        html += `
+          <div class="year-chapter">
+            <aside class="year-aside">
+              <div class="year-aside-inner">
+                <span class="year-index">${escapeHtml(year.index)}</span>
+                <h3 class="year-title">${escapeHtml(year.title)}</h3>
+                <div class="year-period">${escapeHtml(year.period)}</div>
+                <p class="year-summary">${escapeHtml(year.summary)}</p>
+                <ul class="year-focus-list">
+                  ${year.focus.map((item) => `<li>· ${escapeHtml(item)}</li>`).join('')}
+                </ul>
+              </div>
+            </aside>
+            <div class="${gridClass}">
+              ${cardsHtml}
+              ${reelHtml}
+            </div>
+          </div>`;
+      });
+
+      if (!html) {
+        container.innerHTML = `<div class="empty-state">Không có dự án khớp bộ lọc hiện tại. Hãy chọn "Tất cả năm" hoặc "Mọi vai trò".</div>`;
+      } else {
+        container.innerHTML = html;
+      }
+
+      const reelBtn = document.getElementById('timelineReelBtn');
+      if (reelBtn) {
+        reelBtn.addEventListener('click', openShowreelModal);
+      }
+    }
+
+    /* -----------------------------------------------------------------------
+       TOOLKIT & COMPETENCY BARS
+       ----------------------------------------------------------------------- */
+    function initToolkit() {
+      document.getElementById('toolkitGrid').innerHTML = PORTFOLIO_DATA.toolkit
+        .map(
+          (col) => `
+          <div>
+            <h3 class="toolkit-col-title">
+              ${escapeHtml(col.title)}
+              <span>${escapeHtml(col.subtitle)}</span>
+            </h3>
+            <div class="spec-table">
+              ${col.rows
+                .map(
+                  ([k, v]) => `
+                  <div class="spec-row">
+                    <div class="spec-key">${escapeHtml(k)}</div>
+                    <div class="spec-val">${escapeHtml(v)}</div>
+                  </div>`
+                )
+                .join('')}
+            </div>
+          </div>`
+        )
+        .join('');
+
+      document.getElementById('skillBars').innerHTML = PORTFOLIO_DATA.skills
+        .map(
+          (sk) => `
+          <div>
+            <div class="skill-bar-head">
+              <span>${escapeHtml(sk.name)}</span>
+              <span>${sk.level}%</span>
+            </div>
+            <div class="skill-track">
+              <div class="skill-fill" data-level="${sk.level}"></div>
+            </div>
+          </div>`
+        )
+        .join('');
+    }
+
+    /* -----------------------------------------------------------------------
+       MODAL — PROJECT DETAILS & SHOWREEL
+       ----------------------------------------------------------------------- */
+    const modal = document.getElementById('projectModal');
+    const modalMedia = document.getElementById('modalMedia');
+    const modalContent = document.getElementById('modalContent');
+
+    function openProjectModal(idx) {
+      const proj = PORTFOLIO_DATA.projects[idx];
+      if (!proj) return;
+      activeModalProjectIndex = idx;
+      const year = PORTFOLIO_DATA.academicYears.find((y) => y.id === proj.yearId);
+
+      modalMedia.innerHTML = proj.videoEmbedUrl
+        ? `<iframe src="${escapeHtml(proj.videoEmbedUrl)}" title="${escapeHtml(proj.title)}" allowfullscreen></iframe>`
+        : `<img src="${escapeHtml(proj.image)}" alt="${escapeHtml(proj.title)}" />`;
+
+      modalContent.innerHTML = `
+        <div class="modal-header-row">
+          <span class="modal-role-badge">${escapeHtml(proj.roleLabel)}</span>
+          <span class="eyebrow">${escapeHtml(year ? year.title : '')} · ${escapeHtml(proj.category)}</span>
+        </div>
+        <h2 class="modal-title" id="modalTitle">${escapeHtml(proj.title)}</h2>
+        <div class="modal-grid">
+          <div>
+            <div class="modal-subtitle">Tư duy hình ảnh &amp; xử lý màu</div>
+            <p class="modal-text">${escapeHtml(proj.creativeNote)}</p>
+            <div class="modal-subtitle">Kết quả &amp; Đánh giá</div>
+            <p class="modal-text" style="margin-bottom:0;">${escapeHtml(proj.outcome)}</p>
+          </div>
+          <div class="modal-specs">
+            <div class="modal-subtitle" style="margin-bottom:10px;">Thông số kỹ thuật</div>
+            <div class="modal-spec-item"><span class="modal-spec-k">Máy quay</span><span class="modal-spec-v">${escapeHtml(proj.camera)}</span></div>
+            <div class="modal-spec-item"><span class="modal-spec-k">Ống kính</span><span class="modal-spec-v">${escapeHtml(proj.lens)}</span></div>
+            <div class="modal-spec-item"><span class="modal-spec-k">Pipeline</span><span class="modal-spec-v mono" style="font-size:0.78rem;">${escapeHtml(proj.pipeline)}</span></div>
+            <div class="modal-spec-item"><span class="modal-spec-k">Phần mềm</span><span class="modal-spec-v">${escapeHtml(proj.software)}</span></div>
+            <div class="modal-spec-item"><span class="modal-spec-k">Thời lượng</span><span class="modal-spec-v mono">${escapeHtml(proj.duration)}</span></div>
+          </div>
+        </div>
+        <div class="modal-nav">
+          <button type="button" class="btn btn-outline btn-sm" id="modalPrevBtn">← Dự án trước</button>
+          <span class="mono" style="font-size:0.74rem;color:var(--ink-muted);">${idx + 1} / ${PORTFOLIO_DATA.projects.length}</span>
+          <button type="button" class="btn btn-primary btn-sm" id="modalNextBtn">Dự án tiếp →</button>
+        </div>`;
+
+      document.getElementById('modalPrevBtn').addEventListener('click', () => {
+        const nextIdx = (idx - 1 + PORTFOLIO_DATA.projects.length) % PORTFOLIO_DATA.projects.length;
+        openProjectModal(nextIdx);
+      });
+      document.getElementById('modalNextBtn').addEventListener('click', () => {
+        const nextIdx = (idx + 1) % PORTFOLIO_DATA.projects.length;
+        openProjectModal(nextIdx);
+      });
+
+      modal.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function openShowreelModal() {
+      const reel = PORTFOLIO_DATA.profile.showreel;
+      activeModalProjectIndex = -1;
+      modalMedia.innerHTML = reel.embedUrl
+        ? `<iframe src="${escapeHtml(reel.embedUrl)}" title="${escapeHtml(reel.title)}" allowfullscreen></iframe>`
+        : `<img src="${escapeHtml(reel.cover)}" alt="${escapeHtml(reel.title)}" />`;
+
+      modalContent.innerHTML = `
+        <div class="modal-header-row">
+          <span class="modal-role-badge">Showreel 2026</span>
+          <span class="eyebrow">${escapeHtml(reel.resolution)}</span>
+        </div>
+        <h2 class="modal-title" id="modalTitle">${escapeHtml(reel.title)}</h2>
+        <div class="modal-grid">
+          <div>
+            <div class="modal-subtitle">Giới thiệu bản cắt</div>
+            <p class="modal-text">${escapeHtml(reel.description)}</p>
+            ${
+              reel.embedUrl
+                ? ''
+                : `<p class="modal-text" style="font-size:0.84rem;color:var(--ink-muted);">Gợi ý: Dán đường dẫn nhúng YouTube/Vimeo vào <code>PORTFOLIO_DATA.profile.showreel.embedUrl</code> trong file HTML để phát video trực tiếp tại đây.</p>`
+            }
+            <a href="${escapeHtml(reel.externalUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Mở liên kết Showreel ngoài ↗</a>
+          </div>
+          <div class="modal-specs">
+            <div class="modal-subtitle" style="margin-bottom:10px;">Thông tin kỹ thuật</div>
+            ${reel.specs
+              .map(
+                ([k, v]) =>
+                  `<div class="modal-spec-item"><span class="modal-spec-k">${escapeHtml(k)}</span><span class="modal-spec-v">${escapeHtml(v)}</span></div>`
+              )
+              .join('')}
+          </div>
+        </div>`;
+
+      modal.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modal.classList.remove('is-open');
+      modalMedia.innerHTML = '';
+      document.body.style.overflow = '';
+    }
+
+    /* -----------------------------------------------------------------------
+       EVENTS & OBSERVERS
+       ----------------------------------------------------------------------- */
+    function initEvents() {
+      // Timeline click delegation
+      document.getElementById('timelineContainer').addEventListener('click', (e) => {
+        const card = e.target.closest('[data-project-idx]');
+        if (card) openProjectModal(Number(card.dataset.projectIdx));
+      });
+
+      document.getElementById('heroReelBtn').addEventListener('click', openShowreelModal);
+      document.getElementById('modalClose').addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!modal.classList.contains('is-open')) return;
+        if (e.key === 'Escape') closeModal();
+        if (activeModalProjectIndex >= 0 && e.key === 'ArrowRight') {
+          openProjectModal((activeModalProjectIndex + 1) % PORTFOLIO_DATA.projects.length);
+        }
+        if (activeModalProjectIndex >= 0 && e.key === 'ArrowLeft') {
+          openProjectModal(
+            (activeModalProjectIndex - 1 + PORTFOLIO_DATA.projects.length) %
+              PORTFOLIO_DATA.projects.length
+          );
+        }
+      });
+
+      // Mobile drawer
+      const toggle = document.getElementById('mobileToggle');
+      const drawer = document.getElementById('mobileDrawer');
+      toggle.addEventListener('click', () => {
+        const open = drawer.classList.toggle('is-open');
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      drawer.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          drawer.classList.remove('is-open');
+          toggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // Sticky header shadow
+      const header = document.getElementById('siteHeader');
+      window.addEventListener(
+        'scroll',
+        () => {
+          header.classList.toggle('is-scrolled', window.scrollY > 24);
+        },
+        { passive: true }
+      );
+
+      // Copy email
+      document.getElementById('copyEmailBtn').addEventListener('click', async () => {
+        const email = PORTFOLIO_DATA.profile.email;
+        try {
+          await navigator.clipboard.writeText(email);
+          showToast(`Đã sao chép email: ${email}`);
+        } catch {
+          showToast(`Email: ${email}`);
+        }
+      });
+
+      // Quick mailto form
+      document.getElementById('quickContactForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('senderName').value.trim();
+        const role = document.getElementById('senderRole').value;
+        const msg = document.getElementById('senderMsg').value.trim();
+        const subject = encodeURIComponent(`[Tuyển dụng / Hợp tác] ${role} — từ ${name}`);
+        const body = encodeURIComponent(
+          `Chào ${PORTFOLIO_DATA.profile.nameFirst} ${PORTFOLIO_DATA.profile.nameLast.replace('.', '')},\n\n` +
+          `Tôi đại diện: ${name}\nVị trí quan tâm: ${role}\n\n${msg}\n\nTrân trọng,`
+        );
+        window.location.href = `mailto:${PORTFOLIO_DATA.profile.email}?subject=${subject}&body=${body}`;
+        showToast('Đang mở ứng dụng Email...');
+      });
+
+      // Reveal on scroll + animate competency bars
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-visible');
+            entry.target.querySelectorAll('.skill-fill').forEach((bar) => {
+              bar.style.width = `${bar.dataset.level}%`;
+            });
+            observer.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.14 }
+      );
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+      // Active nav link highlight
+      const sections = ['gioi-thieu', 'chinh-mau', 'hanh-trinh', 'thiet-bi', 'lien-he']
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+      const navLinks = document.querySelectorAll('.nav-links a');
+      const spy = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const id = entry.target.id;
+            navLinks.forEach((a) =>
+              a.classList.toggle('is-active', a.getAttribute('href') === `#${id}`)
+            );
+          });
+        },
+        { rootMargin: '-35% 0px -55% 0px' }
+      );
+      sections.forEach((sec) => spy.observe(sec));
+    }
+
+    initProfile();
+    initGradingLab();
+    initFilters();
+    renderTimeline();
+    initToolkit();
+    initEvents();
+  </script>
+</body>
+</html>
