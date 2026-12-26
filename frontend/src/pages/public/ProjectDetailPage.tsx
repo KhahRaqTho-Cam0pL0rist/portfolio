@@ -4,7 +4,6 @@ import { useQuery } from '@tanstack/react-query';
 import { ArrowLeft, ArrowSquareOut, CalendarBlank, UserFocus, Wrench } from '@phosphor-icons/react';
 import { type ParticipationType, type Project, type PublicPortfolioPayload } from '@/types/portfolio';
 import { apiClient } from '@/services/api-client';
-import { useDemoPortfolio } from '@/app/DemoContext';
 import { PublicLayout } from '@/layouts/public-layout/PublicLayout';
 import { MediaImage } from '@/components/media/MediaImage';
 import { VideoEmbedCard } from '@/components/media/VideoEmbedCard';
@@ -24,7 +23,6 @@ const PARTICIPATION_LABELS: Record<ParticipationType, string> = {
 
 export function ProjectDetailPage() {
   const { slug } = useParams<{ slug: string }>();
-  const { portfolio: demoFallback } = useDemoPortfolio();
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const { data: livePortfolio } = useQuery({
@@ -33,7 +31,7 @@ export function ProjectDetailPage() {
     retry: 1,
   });
 
-  const { data: liveProject, isLoading } = useQuery({
+  const { data: project, isLoading } = useQuery({
     queryKey: ['public', 'project', slug],
     queryFn: () => apiClient.get<Project>(`/public/projects/${slug}`),
     enabled: Boolean(slug),
@@ -48,18 +46,19 @@ export function ProjectDetailPage() {
     return () => cancelAnimationFrame(frame);
   }, [slug]);
 
-  const portfolio = livePortfolio ?? demoFallback;
-  const project =
-    liveProject ??
-    (!livePortfolio
-      ? demoFallback.projects.find((p) => p.slug === slug && p.publication_status === 'published')
-      : undefined);
+  const displayName = livePortfolio?.profile.display_name || 'Creative Portfolio';
+  const settings = livePortfolio?.settings ?? {
+    template_key: 'editorial-mint' as const,
+    theme_key: 'editorial-mint' as const,
+    color_config: {},
+    component_config: {},
+  };
 
   useEffect(() => {
     if (project?.title) {
-      document.title = `${project.title} | ${portfolio.profile.display_name}`;
+      document.title = `${project.title} | ${displayName}`;
     }
-  }, [project?.title, portfolio.profile.display_name]);
+  }, [project?.title, displayName]);
 
   if (isLoading && !project) {
     return (
@@ -83,18 +82,18 @@ export function ProjectDetailPage() {
 
   return (
     <PublicLayout
-      displayName={portfolio.profile.display_name}
-      settings={portfolio.settings}
+      displayName={displayName}
+      settings={settings}
       navItems={[
-        { id: 'about', label: 'Giới thiệu' },
-        { id: 'skills', label: 'Kỹ năng' },
         { id: 'projects', label: 'Dự án' },
-        { id: 'experience', label: 'Kinh nghiệm' },
+        { id: 'about', label: 'Giới thiệu' },
+        { id: 'workflow', label: 'Quy trình' },
+        { id: 'skills', label: 'Năng lực' },
       ]}
       activeSectionId={null}
       isScrolled
       hasContactSection
-      isDemo={portfolio.is_demo}
+      isDemo={false}
       isSubPage
     >
       <article className="pt-24 pb-20 md:pt-28">
@@ -115,7 +114,6 @@ export function ProjectDetailPage() {
                   {tag.name}
                 </Badge>
               ))}
-              {portfolio.is_demo && <Badge variant="demo">Dự án minh họa DEMO</Badge>}
             </div>
 
             <h1 className="font-display text-[length:var(--text-h1)] font-extrabold leading-[var(--leading-h1)] tracking-[var(--tracking-h1)] text-[var(--color-heading)]">
