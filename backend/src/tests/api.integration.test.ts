@@ -129,7 +129,7 @@ describe('Portfolio API Integration Tests', () => {
       .post('/api/v1/admin/media/upload')
       .attach('file', validPng, { filename: 'pixel.png', contentType: 'image/png' });
     expect(okUpload.status).toBe(201);
-    expect(okUpload.body.data.url).toContain('/uploads/');
+    expect(okUpload.body.data.url).toMatch(/(\/uploads\/|^https:\/\/res\.cloudinary\.com\/)/);
 
     // Delete uploaded test media cleanly
     const delRes = await agent.delete(`/api/v1/admin/media/${okUpload.body.data.id}`);

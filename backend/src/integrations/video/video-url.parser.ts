@@ -60,7 +60,7 @@ export function parseExternalVideoUrl(rawInput: string): ParsedExternalVideo {
       providerMediaId: videoId,
       externalUrl: `https://www.youtube.com/watch?v=${videoId}`,
       embedUrl: `https://www.youtube-nocookie.com/embed/${videoId}?rel=0`,
-      thumbnailUrl: `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`,
+      thumbnailUrl: `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`,
     };
   }
 

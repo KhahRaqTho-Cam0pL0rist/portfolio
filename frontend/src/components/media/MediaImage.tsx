@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Image as ImageIcon } from '@phosphor-icons/react';
 import { clsx } from 'clsx';
 
@@ -13,6 +13,37 @@ interface MediaImageProps {
   fallbackLabel?: string;
 }
 
+const YT_THUMB_RE = /^https?:\/\/img\.youtube\.com\/vi\/([a-zA-Z0-9_-]{11})\/(hqdefault|sddefault|maxresdefault)\.jpg$/i;
+
+function buildImageCandidates(src?: string | null): string[] {
+  if (!src) return [];
+  const trimmed = src.trim();
+  if (!trimmed) return [];
+
+  // Upgrade YouTube thumbnails to 1280x720 HD first, with graceful fallback
+  const ytMatch = trimmed.match(YT_THUMB_RE);
+  if (ytMatch) {
+    const videoId = ytMatch[1];
+    return [
+      `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`,
+      `https://img.youtube.com/vi/${videoId}/sddefault.jpg`,
+      `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`,
+    ];
+  }
+
+  // Deliver Cloudinary images at maximum visual quality (no downscaling) + modern format
+  if (
+    trimmed.includes('res.cloudinary.com/') &&
+    trimmed.includes('/image/upload/') &&
+    !trimmed.includes('/image/upload/f_') &&
+    !trimmed.includes('/image/upload/q_')
+  ) {
+    return [trimmed.replace('/image/upload/', '/image/upload/f_auto,q_auto:best/'), trimmed];
+  }
+
+  return [trimmed];
+}
+
 export function MediaImage({
   src,
   alt,
@@ -23,9 +54,20 @@ export function MediaImage({
   priority = false,
   fallbackLabel = 'Chưa có hình ảnh',
 }: MediaImageProps) {
-  const [failed, setFailed] = useState(false);
+  const candidates = useMemo(() => buildImageCandidates(src), [src]);
+  const [candidateIdx, setCandidateIdx] = useState(0);
 
-  if (!src || failed) {
+  useEffect(() => {
+    setCandidateIdx(0);
+  }, [src]);
+
+  const activeSrc = candidates[candidateIdx];
+
+  const tryNextCandidate = () => {
+    setCandidateIdx((prev) => prev + 1);
+  };
+
+  if (!activeSrc) {
     return (
       <div
         className={clsx(
@@ -51,12 +93,22 @@ export function MediaImage({
       )}
     >
       <img
-        src={src}
+        src={activeSrc}
         alt={alt}
         loading={priority ? 'eager' : 'lazy'}
         decoding={priority ? 'sync' : 'async'}
         fetchPriority={priority ? 'high' : 'auto'}
-        onError={() => setFailed(true)}
+        onError={tryNextCandidate}
+        onLoad={(e) => {
+          // YouTube returns a 120x90 grey placeholder when maxresdefault/sddefault is missing
+          if (
+            activeSrc.includes('img.youtube.com/vi/') &&
+            !activeSrc.endsWith('/hqdefault.jpg') &&
+            e.currentTarget.naturalWidth <= 120
+          ) {
+            tryNextCandidate();
+          }
+        }}
         style={focalPoint ? { objectPosition: focalPoint } : undefined}
         className={clsx('h-full w-full object-cover', imgClassName)}
       />
