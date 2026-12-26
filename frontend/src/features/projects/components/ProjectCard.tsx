@@ -4,7 +4,7 @@ import { clsx } from 'clsx';
 import { type Project } from '@/types/portfolio';
 import { MediaImage } from '@/components/media/MediaImage';
 import { VideoEmbedCard } from '@/components/media/VideoEmbedCard';
-import { deriveVideoMediaFromUrl } from '@/utils/video';
+import { deriveVideoMediaFromUrl, resolveMediaPosterUrl } from '@/utils/video';
 
 interface ProjectCardProps {
   project: Project;
@@ -135,7 +135,7 @@ export function ProjectCard({
         )}
       >
         <MediaImage
-          src={resolvedCover?.thumbnail_url || resolvedCover?.url}
+          src={resolveMediaPosterUrl(resolvedCover)}
           alt={resolvedCover?.alt_text || project.title}
           aspectClassName={variant === 'contact-sheet' ? 'aspect-[4/3]' : 'aspect-video'}
           imgClassName="transition-transform duration-[var(--duration-reveal)] ease-[var(--ease-out-expo)] group-hover:scale-[1.03]"

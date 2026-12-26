@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowSquareOut, Play, VideoCamera } from '@phosphor-icons/react';
 import { clsx } from 'clsx';
 import { type MediaAsset } from '@/types/portfolio';
+import { resolveMediaPosterUrl } from '@/utils/video';
 import { MediaImage } from './MediaImage';
 
 interface VideoEmbedCardProps {
@@ -56,41 +57,49 @@ export function VideoEmbedCard({
       media.provider === 'google_drive') &&
     isSafeEmbedUrl(resolvedEmbedUrl);
 
-  const posterSrc =
-    media.thumbnail_url ||
-    media.url ||
-    (media.provider === 'google_drive' && media.provider_media_id
-      ? `https://drive.google.com/thumbnail?id=${media.provider_media_id}&sz=w1280`
-      : null);
+  const posterSrc = resolveMediaPosterUrl(media);
 
   if (canEmbed && isPlaying && resolvedEmbedUrl) {
+    const isDrive = media.provider === 'google_drive';
     return (
       <div
         className={clsx(
-          'relative overflow-hidden bg-black rounded-[var(--radius-card)] border border-[var(--color-border)]',
-          aspectClassName,
+          'overflow-hidden rounded-[var(--radius-card)] border border-[var(--color-border)] bg-black',
           className
         )}
       >
-        <iframe
-          src={resolvedEmbedUrl}
-          title={`Video: ${title}`}
-          className="h-full w-full border-0"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowFullScreen
-          loading="lazy"
-          referrerPolicy="strict-origin-when-cross-origin"
-        />
-        {media.provider === 'google_drive' && media.external_url && (
-          <a
-            href={media.external_url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] bg-black/75 px-2.5 py-1 text-[11px] font-medium text-white hover:bg-black transition-colors"
-          >
-            <ArrowSquareOut size={13} weight="regular" aria-hidden="true" />
-            Mở trên Google Drive
-          </a>
+        <div
+          className={clsx(
+            'relative w-full overflow-hidden bg-black',
+            isDrive ? 'aspect-video min-h-[280px] sm:min-h-[420px]' : aspectClassName
+          )}
+        >
+          <iframe
+            src={resolvedEmbedUrl}
+            title={`Video: ${title}`}
+            className="h-full w-full border-0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+            loading="lazy"
+            referrerPolicy="strict-origin-when-cross-origin"
+          />
+        </div>
+        {isDrive && media.external_url && (
+          <div className="flex items-center justify-between gap-3 border-t border-[var(--color-border)] bg-[var(--color-surface-soft)] px-3.5 py-2">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--color-muted)]">
+              <VideoCamera size={13} aria-hidden="true" />
+              Google Drive Preview
+            </span>
+            <a
+              href={media.external_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-[length:var(--text-xs)] font-medium text-[var(--color-primary)] hover:underline"
+            >
+              <span>Mở trên Google Drive</span>
+              <ArrowSquareOut size={13} weight="regular" aria-hidden="true" />
+            </a>
+          </div>
         )}
       </div>
     );

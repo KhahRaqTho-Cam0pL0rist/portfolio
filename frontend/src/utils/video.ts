@@ -92,3 +92,37 @@ export function deriveVideoMediaFromUrl(
 
   return null;
 }
+
+/**
+ * Resolves the best displayable image/thumbnail URL for any MediaAsset,
+ * including older Google Drive / YouTube records stored without thumbnail_url.
+ */
+export function resolveMediaPosterUrl(media?: MediaAsset | null): string | null {
+  if (!media) return null;
+  if (media.thumbnail_url) return media.thumbnail_url;
+
+  if (media.provider === 'google_drive') {
+    const fileId =
+      media.provider_media_id ||
+      media.external_url?.match(/\/file\/d\/([^/]+)/)?.[1] ||
+      media.url?.match(/\/file\/d\/([^/]+)/)?.[1];
+    if (fileId && GDRIVE_ID_RE.test(fileId)) {
+      return `https://drive.google.com/thumbnail?id=${fileId}&sz=w1280`;
+    }
+  }
+
+  if (media.provider === 'youtube' && media.provider_media_id && YOUTUBE_ID_RE.test(media.provider_media_id)) {
+    return `https://img.youtube.com/vi/${media.provider_media_id}/maxresdefault.jpg`;
+  }
+
+  if (media.media_type === 'image' && media.url) {
+    return media.url;
+  }
+
+  // Avoid passing non-image webpage URLs (like drive.google.com/.../view or youtube.com/watch) to <img>
+  if (media.url && !media.url.includes('drive.google.com/file/') && !media.url.includes('youtube.com/watch')) {
+    return media.url;
+  }
+
+  return null;
+}
