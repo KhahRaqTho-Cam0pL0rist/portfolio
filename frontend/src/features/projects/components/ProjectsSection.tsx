@@ -59,12 +59,13 @@ export function ProjectsSection({
   // Concept 2 (creative-grid) uses Bright Print Magazine spread
   const isScreeningDark = templateKey !== 'creative-grid';
 
-  const leadProject =
-    selectedTagSlug === 'all' && filteredProjects[0]?.is_featured
-      ? filteredProjects[0]
-      : null;
+  const featuredProjects =
+    selectedTagSlug === 'all' ? filteredProjects.filter((p) => p.is_featured) : [];
 
-  const secondaryProjects = leadProject ? filteredProjects.slice(1) : filteredProjects;
+  const regularProjects =
+    selectedTagSlug === 'all'
+      ? filteredProjects.filter((p) => !p.is_featured)
+      : filteredProjects;
 
   return (
     <section
@@ -181,61 +182,35 @@ export function ProjectsSection({
           Đang hiển thị {filteredProjects.length} dự án.
         </p>
 
-        {/* 01 — Full-Width Featured Cinema Screening Lead */}
-        {leadProject && (
-          <ScrollReveal delayMs={40} className="mb-10">
-            <ProjectCard
-              project={leadProject}
-              indexNumber={1}
-              variant="screening-lead"
-              isScreeningDark={isScreeningDark}
-            />
-          </ScrollReveal>
-        )}
-
-        {/* Asymmetric Editorial Composition (7/5 pair + Contact Sheet row — NOT uniform boxes) */}
-        {templateKey === 'cinematic-dark' ? (
-          <div className="grid gap-10 md:grid-cols-2">
-            {secondaryProjects.map((project, idx) => (
-              <ScrollReveal key={project.id} delayMs={Math.min(idx * 65, 220)}>
+        {/* Full-Width Featured Cinema Screening Projects */}
+        {featuredProjects.length > 0 && (
+          <div className="mb-10 space-y-10">
+            {featuredProjects.map((project, idx) => (
+              <ScrollReveal key={project.id} delayMs={Math.min(idx * 50, 150)}>
                 <ProjectCard
                   project={project}
-                  indexNumber={(leadProject ? 2 : 1) + idx}
-                  variant="editorial"
+                  indexNumber={idx + 1}
+                  variant="screening-lead"
                   isScreeningDark={isScreeningDark}
                 />
               </ScrollReveal>
             ))}
           </div>
-        ) : (
-          <div className="grid gap-8 lg:grid-cols-12 lg:gap-9">
-            {secondaryProjects.map((project, idx) => {
-              // First two secondary projects form an asymmetric 7 / 5 editorial spread;
-              // subsequent works render as a contact-sheet row (6 / 6 or 4 / 4 / 4).
-              const colSpan =
-                secondaryProjects.length >= 2 && idx === 0
-                  ? 'lg:col-span-7'
-                  : secondaryProjects.length >= 2 && idx === 1
-                    ? 'lg:col-span-5'
-                    : secondaryProjects.length === 3 && idx === 2
-                      ? 'lg:col-span-12'
-                      : 'lg:col-span-6';
+        )}
 
-              return (
-                <ScrollReveal
-                  key={project.id}
-                  delayMs={Math.min(idx * 65, 220)}
-                  className={colSpan}
-                >
-                  <ProjectCard
-                    project={project}
-                    indexNumber={(leadProject ? 2 : 1) + idx}
-                    variant={idx >= 2 ? 'contact-sheet' : 'editorial'}
-                    isScreeningDark={isScreeningDark}
-                  />
-                </ScrollReveal>
-              );
-            })}
+        {/* Uniform Grid for Regular (Non-Featured) Projects */}
+        {regularProjects.length > 0 && (
+          <div className="grid gap-8 md:grid-cols-2 lg:gap-9">
+            {regularProjects.map((project, idx) => (
+              <ScrollReveal key={project.id} delayMs={Math.min(idx * 65, 220)}>
+                <ProjectCard
+                  project={project}
+                  indexNumber={featuredProjects.length + idx + 1}
+                  variant="editorial"
+                  isScreeningDark={isScreeningDark}
+                />
+              </ScrollReveal>
+            ))}
           </div>
         )}
       </div>
