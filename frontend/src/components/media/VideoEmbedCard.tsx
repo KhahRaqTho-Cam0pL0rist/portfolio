@@ -117,6 +117,7 @@ export function VideoEmbedCard({
         src={posterSrc}
         alt={media.alt_text || `Ảnh đại diện video ${title}`}
         aspectClassName="h-full w-full"
+        fallbackLabel={media.provider === 'google_drive' ? 'Google Drive' : 'Chưa có hình ảnh'}
         imgClassName="transition-transform duration-[var(--duration-ui)] ease-[var(--ease-out-expo)] group-hover:scale-[1.03]"
       />
 
@@ -126,7 +127,38 @@ export function VideoEmbedCard({
         className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent"
       />
 
-      {canEmbed ? (
+      {canEmbed && media.provider === 'google_drive' ? (
+        <>
+          {/* Mobile (< md): open directly in Google Drive app/tab because Drive's /preview iframe clips on narrow screens */}
+          {media.external_url && (
+            <a
+              href={media.external_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Mở trên Google Drive: ${title}`}
+              className="md:hidden absolute inset-0 flex flex-col items-center justify-center gap-2.5 text-white cursor-pointer"
+            >
+              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[var(--color-surface)]/95 text-[var(--color-heading)] shadow-lg">
+                <ArrowSquareOut size={22} weight="regular" aria-hidden="true" />
+              </span>
+              <span className="rounded-full bg-black/75 px-3.5 py-1 text-[length:var(--text-xs)] font-medium">
+                Mở xem trên Google Drive
+              </span>
+            </a>
+          )}
+          {/* Desktop (>= md): inline Drive preview iframe */}
+          <button
+            type="button"
+            onClick={() => setIsPlaying(true)}
+            aria-label={`Phát video: ${title}`}
+            className="hidden md:flex absolute inset-0 items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white"
+          >
+            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[var(--color-surface)]/95 text-[var(--color-heading)] shadow-lg transition-transform duration-[var(--duration-quick)] ease-[var(--ease-out-expo)] group-hover:scale-105">
+              <Play size={22} weight="fill" className="translate-x-0.5" aria-hidden="true" />
+            </span>
+          </button>
+        </>
+      ) : canEmbed ? (
         <button
           type="button"
           onClick={() => setIsPlaying(true)}

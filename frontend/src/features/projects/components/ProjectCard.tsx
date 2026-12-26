@@ -138,6 +138,11 @@ export function ProjectCard({
           src={resolveMediaPosterUrl(resolvedCover)}
           alt={resolvedCover?.alt_text || project.title}
           aspectClassName={variant === 'contact-sheet' ? 'aspect-[4/3]' : 'aspect-video'}
+          fallbackLabel={
+            resolvedCover?.provider === 'google_drive'
+              ? 'Google Drive · Xem chi tiết'
+              : 'Chưa có hình ảnh'
+          }
           imgClassName="transition-transform duration-[var(--duration-reveal)] ease-[var(--ease-out-expo)] group-hover:scale-[1.03]"
         />
 
