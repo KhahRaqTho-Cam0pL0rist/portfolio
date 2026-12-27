@@ -34,12 +34,15 @@ export function ProjectCard({
   const resolvedCover =
     project.cover_media ?? deriveVideoMediaFromUrl(project.external_url, project.title);
   const isVideo = resolvedCover?.media_type === 'video';
-  const galleryCount = project.media_items.filter((m) => m.display_role === 'gallery').length;
-  const primaryTags = project.tags.map((t) => t.name).join(' · ');
-  const topLeftBadge = project.role || project.tags[0]?.name || 'DỰ ÁN';
+  const mediaItems = project.media_items ?? [];
+  const tags = project.tags ?? [];
+  const tools = project.tools ?? [];
+  const galleryCount = mediaItems.filter((m) => m.display_role === 'gallery').length;
+  const primaryTags = tags.map((t) => t.name).join(' · ');
+  const topLeftBadge = project.role || tags[0]?.name || 'DỰ ÁN';
   const footerSpec =
-    project.tools.length > 0
-      ? project.tools.slice(0, 2).join(' · ')
+    tools.length > 0
+      ? tools.slice(0, 2).join(' · ')
       : project.role || primaryTags || 'Creative Production';
 
   const headingColor = isScreeningDark

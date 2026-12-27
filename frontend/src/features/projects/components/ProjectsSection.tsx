@@ -72,7 +72,7 @@ function buildFallbackResponse(
 
   const filtered = published.filter((p) => {
     if (selectedYear !== null && getProjectYear(p) !== selectedYear) return false;
-    if (selectedTagSlug !== 'all' && !p.tags.some((t) => t.slug === selectedTagSlug)) return false;
+    if (selectedTagSlug !== 'all' && !(p.tags ?? []).some((t) => t.slug === selectedTagSlug)) return false;
     return true;
   });
 
@@ -116,6 +116,16 @@ function buildPageNumbers(current: number, total: number): (number | 'ellipsis')
   return pages;
 }
 
+function isPaginatedProjectsResponse(value: unknown): value is PublicProjectsResponse {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
+  const candidate = value as Partial<PublicProjectsResponse>;
+  return (
+    Array.isArray(candidate.items) &&
+    Boolean(candidate.pagination && typeof candidate.pagination.total === 'number') &&
+    Boolean(candidate.filters && Array.isArray(candidate.filters.available_years))
+  );
+}
+
 export function ProjectsSection({
   projects,
   tags,
@@ -146,7 +156,7 @@ export function ProjectsSection({
       params.set('limit', String(PAGE_SIZE));
       if (selectedYear !== null) params.set('year', String(selectedYear));
       if (selectedTagSlug !== 'all') params.set('tag', selectedTagSlug);
-      return apiClient.get<PublicProjectsResponse>(`/public/projects?${params.toString()}`);
+      return apiClient.get<PublicProjectsResponse | Project[]>(`/public/projects?${params.toString()}`);
     },
     placeholderData: keepPreviousData,
     staleTime: 30_000,
@@ -154,18 +164,27 @@ export function ProjectsSection({
     enabled: publishedProjects.length > 0,
   });
 
-  const activeData = apiResponse ?? fallbackData;
-  const displayedItems = activeData.items;
-  const pagination = activeData.pagination;
+  const activeData = useMemo<PublicProjectsResponse>(() => {
+    if (isPaginatedProjectsResponse(apiResponse)) {
+      return apiResponse;
+    }
+    if (Array.isArray(apiResponse)) {
+      return buildFallbackResponse(apiResponse, selectedYear, selectedTagSlug, page, PAGE_SIZE);
+    }
+    return fallbackData;
+  }, [apiResponse, fallbackData, selectedYear, selectedTagSlug, page]);
+
+  const displayedItems = activeData.items ?? [];
+  const pagination = activeData.pagination ?? fallbackData.pagination;
   const availableYears =
-    activeData.filters.available_years.length > 0
+    (activeData.filters?.available_years?.length ?? 0) > 0
       ? activeData.filters.available_years
       : fallbackData.filters.available_years;
 
   const activeTags = useMemo(
     () =>
       tags.filter((tag) =>
-        publishedProjects.some((p) => p.tags.some((pt) => pt.slug === tag.slug))
+        publishedProjects.some((p) => (p.tags ?? []).some((pt) => pt.slug === tag.slug))
       ),
     [tags, publishedProjects]
   );
@@ -206,9 +225,9 @@ export function ProjectsSection({
         }
 
         const uniqueTags = [
-          ...new Set(items.flatMap((p) => p.tags.map((t) => t.name)).filter(Boolean)),
+          ...new Set(items.flatMap((p) => (p.tags ?? []).map((t) => t.name)).filter(Boolean)),
         ];
-        const uniqueTools = [...new Set(items.flatMap((p) => p.tools).filter(Boolean))];
+        const uniqueTools = [...new Set(items.flatMap((p) => p.tools ?? []).filter(Boolean))];
         const uniqueRoles = [
           ...new Set(items.map((p) => p.role?.trim()).filter((r): r is string => Boolean(r))),
         ];
