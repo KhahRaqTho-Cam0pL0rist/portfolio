@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { PencilSimple, Plus, Star, Tag, Trash } from '@phosphor-icons/react';
@@ -8,14 +8,36 @@ import { type Project, type ProjectTag } from '@/types/portfolio';
 export function ProjectsPage() {
   const qc = useQueryClient();
   const [statusFilter, setStatusFilter] = useState<'all' | 'published' | 'draft'>('all');
+  const [yearFilter, setYearFilter] = useState<string>('all');
   const [newTagName, setNewTagName] = useState('');
 
+  const { data: allProjects = [] } = useQuery({
+    queryKey: ['admin', 'projects', 'all-years'],
+    queryFn: () => apiClient.get<Project[]>('/admin/projects'),
+  });
+
+  const availableYears = useMemo(() => {
+    const years = new Set<number>();
+    for (const p of allProjects) {
+      if (typeof p.year === 'number') {
+        years.add(p.year);
+      } else if (p.start_date && p.start_date.length >= 4) {
+        const y = Number(p.start_date.slice(0, 4));
+        if (Number.isInteger(y)) years.add(y);
+      }
+    }
+    return [...years].sort((a, b) => b - a);
+  }, [allProjects]);
+
   const { data: projects = [], isLoading } = useQuery({
-    queryKey: ['admin', 'projects', statusFilter],
-    queryFn: () =>
-      apiClient.get<Project[]>(
-        statusFilter === 'all' ? '/admin/projects' : `/admin/projects?status=${statusFilter}`
-      ),
+    queryKey: ['admin', 'projects', statusFilter, yearFilter],
+    queryFn: () => {
+      const params = new URLSearchParams();
+      if (statusFilter !== 'all') params.set('status', statusFilter);
+      if (yearFilter !== 'all') params.set('year', yearFilter);
+      const qs = params.toString();
+      return apiClient.get<Project[]>(qs ? `/admin/projects?${qs}` : '/admin/projects');
+    },
   });
 
   const { data: tags = [] } = useQuery({
@@ -44,6 +66,8 @@ export function ProjectsPage() {
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: ['admin', 'projects'] });
       void qc.invalidateQueries({ queryKey: ['admin', 'dashboard'] });
+      void qc.invalidateQueries({ queryKey: ['public', 'projects'] });
+      void qc.invalidateQueries({ queryKey: ['public', 'portfolio'] });
     },
   });
 
@@ -55,6 +79,8 @@ export function ProjectsPage() {
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: ['admin', 'projects'] });
       void qc.invalidateQueries({ queryKey: ['admin', 'dashboard'] });
+      void qc.invalidateQueries({ queryKey: ['public', 'projects'] });
+      void qc.invalidateQueries({ queryKey: ['public', 'portfolio'] });
     },
   });
 
@@ -77,21 +103,44 @@ export function ProjectsPage() {
       </div>
 
       {/* Filter Bar */}
-      <div className="flex flex-wrap items-center gap-2">
-        {(['all', 'published', 'draft'] as const).map((st) => (
-          <button
-            key={st}
-            type="button"
-            onClick={() => setStatusFilter(st)}
-            className={`rounded-lg px-3.5 py-1.5 text-[13px] font-medium cursor-pointer ${
-              statusFilter === st
-                ? 'bg-[#18201E] text-white'
-                : 'border border-[#D0D5DD] bg-white text-[#344054]'
-            }`}
-          >
-            {st === 'all' ? 'Tất cả' : st === 'published' ? 'Đã công khai' : 'Bản nháp'}
-          </button>
-        ))}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-2">
+          {(['all', 'published', 'draft'] as const).map((st) => (
+            <button
+              key={st}
+              type="button"
+              onClick={() => setStatusFilter(st)}
+              className={`rounded-lg px-3.5 py-1.5 text-[13px] font-medium cursor-pointer ${
+                statusFilter === st
+                  ? 'bg-[#18201E] text-white'
+                  : 'border border-[#D0D5DD] bg-white text-[#344054]'
+              }`}
+            >
+              {st === 'all' ? 'Tất cả' : st === 'published' ? 'Đã công khai' : 'Bản nháp'}
+            </button>
+          ))}
+        </div>
+
+        {availableYears.length > 0 && (
+          <div className="flex items-center gap-2">
+            <label htmlFor="admin-project-year-filter" className="text-[13px] font-medium text-[#52605C]">
+              Lọc theo năm:
+            </label>
+            <select
+              id="admin-project-year-filter"
+              value={yearFilter}
+              onChange={(e) => setYearFilter(e.target.value)}
+              className="rounded-lg border border-[#D0D5DD] bg-white px-3 py-1.5 text-[13px] font-medium text-[#18201E]"
+            >
+              <option value="all">Tất cả năm</option>
+              {availableYears.map((y) => (
+                <option key={y} value={String(y)}>
+                  Năm {y}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
       </div>
 
       {/* Projects List */}

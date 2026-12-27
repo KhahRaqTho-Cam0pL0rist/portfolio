@@ -1,7 +1,20 @@
+import { type Prisma } from '@prisma/client';
 import { prisma } from '../../config/database.js';
 import { NotFoundError } from '../../shared/errors/app-error.js';
 import { mapMediaAssetDto } from '../profile/profile.service.js';
-import { mapProjectDto } from '../projects/projects.service.js';
+import {
+  buildProjectYearWhere,
+  extractProjectYear,
+  mapProjectDto,
+} from '../projects/projects.service.js';
+
+export interface PublicProjectsQuery {
+  tagSlug?: string;
+  year?: number;
+  q?: string;
+  page?: number;
+  limit?: number;
+}
 
 async function buildPortfolioPayload(userId: string, includeDrafts: boolean) {
   const owner = await prisma.user.findUnique({
@@ -175,28 +188,111 @@ export const portfolioService = {
     return buildPortfolioPayload(publicProfile.userId, false);
   },
 
-  async getPublicProjects(tagSlug?: string) {
+  async getPublicProjects(options: PublicProjectsQuery = {}) {
+    const page = Math.max(1, options.page ?? 1);
+    const limit = Math.min(50, Math.max(1, options.limit ?? 6));
+
     const publicProfile = await prisma.userProfile.findFirst({
       where: { isPublic: true, user: { status: 'active' } },
       select: { userId: true },
+      orderBy: { createdAt: 'asc' },
     });
-    if (!publicProfile) return [];
+    if (!publicProfile) {
+      return {
+        items: [],
+        pagination: {
+          page,
+          limit,
+          total: 0,
+          total_pages: 0,
+          has_next: false,
+          has_prev: false,
+        },
+        filters: {
+          year: options.year ?? null,
+          tag: options.tagSlug ?? null,
+          q: options.q ?? null,
+          available_years: [] as { year: number; count: number }[],
+        },
+      };
+    }
 
-    const projects = await prisma.project.findMany({
-      where: {
-        userId: publicProfile.userId,
-        publicationStatus: 'published',
-        ...(tagSlug ? { tagRelations: { some: { tag: { slug: tagSlug } } } } : {}),
-      },
-      include: {
-        coverMedia: true,
-        tagRelations: { include: { tag: true } },
-        mediaItems: { include: { mediaAsset: true }, orderBy: { sortOrder: 'asc' } },
-      },
-      orderBy: [{ isFeatured: 'desc' }, { sortOrder: 'asc' }, { createdAt: 'desc' }],
-    });
+    const andClauses: Prisma.ProjectWhereInput[] = [];
+    if (options.year) {
+      andClauses.push(buildProjectYearWhere(options.year));
+    }
+    if (options.q) {
+      andClauses.push({
+        OR: [
+          { title: { contains: options.q, mode: 'insensitive' } },
+          { shortDescription: { contains: options.q, mode: 'insensitive' } },
+          { role: { contains: options.q, mode: 'insensitive' } },
+        ],
+      });
+    }
 
-    return projects.map(mapProjectDto);
+    const where: Prisma.ProjectWhereInput = {
+      userId: publicProfile.userId,
+      publicationStatus: 'published',
+      ...(options.tagSlug ? { tagRelations: { some: { tag: { slug: options.tagSlug } } } } : {}),
+      ...(andClauses.length > 0 ? { AND: andClauses } : {}),
+    };
+
+    const [total, projects, allPublishedDates] = await Promise.all([
+      prisma.project.count({ where }),
+      prisma.project.findMany({
+        where,
+        include: {
+          coverMedia: true,
+          tagRelations: { include: { tag: true } },
+          mediaItems: { include: { mediaAsset: true }, orderBy: { sortOrder: 'asc' } },
+        },
+        orderBy: [
+          { startDate: { sort: 'desc', nulls: 'last' } },
+          { isFeatured: 'desc' },
+          { sortOrder: 'asc' },
+          { createdAt: 'desc' },
+        ],
+        skip: (page - 1) * limit,
+        take: limit,
+      }),
+      prisma.project.findMany({
+        where: {
+          userId: publicProfile.userId,
+          publicationStatus: 'published',
+        },
+        select: { startDate: true, endDate: true, createdAt: true },
+      }),
+    ]);
+
+    const yearCounts = new Map<number, number>();
+    for (const row of allPublishedDates) {
+      const y = extractProjectYear(row);
+      yearCounts.set(y, (yearCounts.get(y) ?? 0) + 1);
+    }
+    const availableYears = [...yearCounts.entries()]
+      .sort((a, b) => b[0] - a[0])
+      .map(([year, count]) => ({ year, count }));
+
+    const totalPages = total === 0 ? 0 : Math.ceil(total / limit);
+
+    return {
+      items: projects.map(mapProjectDto),
+      pagination: {
+        page,
+        limit,
+        total,
+        total_pages: totalPages,
+        has_next: page < totalPages,
+        has_prev: page > 1,
+      },
+      filters: {
+        year: options.year ?? null,
+        tag: options.tagSlug ?? null,
+        q: options.q ?? null,
+        available_years: availableYears,
+      },
+    };
   },
 
   async getPublicProjectBySlug(slug: string) {

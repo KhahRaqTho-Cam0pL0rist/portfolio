@@ -110,6 +110,60 @@ describe('Portfolio API Integration Tests', () => {
     await agent.delete(`/api/v1/admin/project-tags/${tag2.body.data.id}`);
   });
 
+  it('supports year filtering and pagination on GET /api/v1/public/projects', async () => {
+    const p2023 = await agent.post('/api/v1/admin/projects').send({
+      title: 'Archive Film 2023 Test',
+      short_description: 'Year filter test project 2023',
+      start_date: '2023-05-10',
+      publication_status: 'published',
+    });
+    const p2024a = await agent.post('/api/v1/admin/projects').send({
+      title: 'Archive Film 2024 A Test',
+      short_description: 'Year filter test project 2024 A',
+      start_date: '2024-03-15',
+      publication_status: 'published',
+    });
+    const p2024b = await agent.post('/api/v1/admin/projects').send({
+      title: 'Archive Film 2024 B Test',
+      short_description: 'Year filter test project 2024 B',
+      start_date: '2024-09-20',
+      publication_status: 'published',
+    });
+    expect(p2023.status).toBe(201);
+    expect(p2024a.status).toBe(201);
+    expect(p2024b.status).toBe(201);
+
+    try {
+      // Filter by year 2024 with limit=1 pagination
+      const page1 = await request(app).get('/api/v1/public/projects?year=2024&page=1&limit=1');
+      expect(page1.status).toBe(200);
+      expect(page1.body.data.items).toHaveLength(1);
+      expect(page1.body.data.items[0].year).toBe(2024);
+      expect(page1.body.data.pagination.page).toBe(1);
+      expect(page1.body.data.pagination.limit).toBe(1);
+      expect(page1.body.data.pagination.total).toBeGreaterThanOrEqual(2);
+      expect(page1.body.data.pagination.has_next).toBe(true);
+      expect(page1.body.data.pagination.has_prev).toBe(false);
+      expect(page1.body.data.filters.year).toBe(2024);
+      expect(
+        page1.body.data.filters.available_years.some((y: { year: number }) => y.year === 2023)
+      ).toBe(true);
+      expect(
+        page1.body.data.filters.available_years.some((y: { year: number }) => y.year === 2024)
+      ).toBe(true);
+
+      const page2 = await request(app).get('/api/v1/public/projects?year=2024&page=2&limit=1');
+      expect(page2.status).toBe(200);
+      expect(page2.body.data.items).toHaveLength(1);
+      expect(page2.body.data.items[0].id).not.toBe(page1.body.data.items[0].id);
+      expect(page2.body.data.pagination.has_prev).toBe(true);
+    } finally {
+      await agent.delete(`/api/v1/admin/projects/${p2023.body.data.id}`);
+      await agent.delete(`/api/v1/admin/projects/${p2024a.body.data.id}`);
+      await agent.delete(`/api/v1/admin/projects/${p2024b.body.data.id}`);
+    }
+  });
+
   it('validates real image magic bytes on upload and rejects arbitrary iframe HTML for video', async () => {
     // Reject fake PNG (plain text)
     const fakeRes = await agent

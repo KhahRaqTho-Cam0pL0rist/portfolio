@@ -139,6 +139,7 @@ export function ProjectEditorPage() {
       void qc.invalidateQueries({ queryKey: ['admin', 'media'] });
       void qc.invalidateQueries({ queryKey: ['admin', 'dashboard'] });
       void qc.invalidateQueries({ queryKey: ['public', 'portfolio'] });
+      void qc.invalidateQueries({ queryKey: ['public', 'projects'] });
       navigate('/admin/projects');
     },
     onError: (err) => {

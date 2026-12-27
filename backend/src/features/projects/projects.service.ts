@@ -1,8 +1,30 @@
+import { type Prisma } from '@prisma/client';
 import { prisma } from '../../config/database.js';
 import { ForbiddenError, NotFoundError } from '../../shared/errors/app-error.js';
 import { slugify } from '../../shared/utils/response.js';
 import { mapMediaAssetDto } from '../profile/profile.service.js';
 import { type CreateProjectBody, type UpdateProjectBody } from './projects.validation.js';
+
+export function extractProjectYear(p: {
+  startDate: Date | null;
+  endDate: Date | null;
+  createdAt: Date;
+}): number {
+  const refDate = p.startDate ?? p.endDate ?? p.createdAt;
+  return refDate.getUTCFullYear();
+}
+
+export function buildProjectYearWhere(year: number): Prisma.ProjectWhereInput {
+  const yearStart = new Date(Date.UTC(year, 0, 1));
+  const yearEnd = new Date(Date.UTC(year + 1, 0, 1));
+  return {
+    OR: [
+      { startDate: { gte: yearStart, lt: yearEnd } },
+      { startDate: null, endDate: { gte: yearStart, lt: yearEnd } },
+      { startDate: null, endDate: null, createdAt: { gte: yearStart, lt: yearEnd } },
+    ],
+  };
+}
 
 export function mapProjectDto(p: {
   id: string;
@@ -46,6 +68,7 @@ export function mapProjectDto(p: {
     cover_media: mapMediaAssetDto(p.coverMedia),
     start_date: p.startDate ? p.startDate.toISOString().slice(0, 10) : null,
     end_date: p.endDate ? p.endDate.toISOString().slice(0, 10) : null,
+    year: extractProjectYear(p),
     external_url: p.externalUrl,
     is_featured: p.isFeatured,
     sort_order: p.sortOrder,
@@ -119,7 +142,15 @@ async function generateUniqueSlug(userId: string, base: string, excludeId?: stri
 }
 
 export const projectsService = {
-  async listAdmin(userId: string, filters: { status?: string; featured?: string; tagId?: string; q?: string }) {
+  async listAdmin(
+    userId: string,
+    filters: { status?: string; featured?: string; tagId?: string; q?: string; year?: number }
+  ) {
+    const andClauses: Prisma.ProjectWhereInput[] = [];
+    if (filters.year) {
+      andClauses.push(buildProjectYearWhere(filters.year));
+    }
+
     const projects = await prisma.project.findMany({
       where: {
         userId,
@@ -127,9 +158,10 @@ export const projectsService = {
         ...(filters.featured === 'true' ? { isFeatured: true } : {}),
         ...(filters.tagId ? { tagRelations: { some: { tagId: filters.tagId } } } : {}),
         ...(filters.q ? { title: { contains: filters.q, mode: 'insensitive' } } : {}),
+        ...(andClauses.length > 0 ? { AND: andClauses } : {}),
       },
       include: projectInclude,
-      orderBy: [{ sortOrder: 'asc' }, { createdAt: 'desc' }],
+      orderBy: [{ startDate: { sort: 'desc', nulls: 'last' } }, { sortOrder: 'asc' }, { createdAt: 'desc' }],
     });
 
     return projects.map(mapProjectDto);

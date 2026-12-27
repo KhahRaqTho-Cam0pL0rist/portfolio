@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Images, Play } from '@phosphor-icons/react';
+import { ArrowRight, ArrowUpRight, Images, Play, Star } from '@phosphor-icons/react';
 import { clsx } from 'clsx';
 import { type Project } from '@/types/portfolio';
 import { MediaImage } from '@/components/media/MediaImage';
@@ -9,8 +9,17 @@ import { deriveVideoMediaFromUrl, resolveMediaPosterUrl } from '@/utils/video';
 interface ProjectCardProps {
   project: Project;
   indexNumber: number;
-  variant?: 'screening-lead' | 'editorial' | 'contact-sheet';
+  variant?: 'screening-lead' | 'editorial' | 'contact-sheet' | 'year-showcase';
   isScreeningDark?: boolean;
+}
+
+function formatMonthYear(dateStr?: string | null, fallbackYear?: number): string {
+  if (dateStr && dateStr.length >= 7) {
+    const [y, m] = dateStr.slice(0, 7).split('-');
+    if (y && m) return `${m}/${y}`;
+  }
+  if (dateStr && dateStr.length >= 4) return dateStr.slice(0, 4);
+  return fallbackYear ? String(fallbackYear) : '';
 }
 
 export function ProjectCard({
@@ -20,12 +29,18 @@ export function ProjectCard({
   isScreeningDark = true,
 }: ProjectCardProps) {
   const indexLabel = String(indexNumber).padStart(2, '0');
-  const year = project.start_date?.slice(0, 4) || '';
+  const year = project.start_date?.slice(0, 4) || (project.year ? String(project.year) : '');
+  const monthYear = formatMonthYear(project.start_date ?? project.end_date, project.year);
   const resolvedCover =
     project.cover_media ?? deriveVideoMediaFromUrl(project.external_url, project.title);
   const isVideo = resolvedCover?.media_type === 'video';
   const galleryCount = project.media_items.filter((m) => m.display_role === 'gallery').length;
   const primaryTags = project.tags.map((t) => t.name).join(' · ');
+  const topLeftBadge = project.role || project.tags[0]?.name || 'DỰ ÁN';
+  const footerSpec =
+    project.tools.length > 0
+      ? project.tools.slice(0, 2).join(' · ')
+      : project.role || primaryTags || 'Creative Production';
 
   const headingColor = isScreeningDark
     ? 'text-[var(--color-screening-heading)]'
@@ -42,6 +57,145 @@ export function ProjectCard({
   const borderColor = isScreeningDark
     ? 'border-[var(--color-screening-border)]'
     : 'border-[var(--color-border)]';
+  const cardBg = isScreeningDark
+    ? 'bg-[var(--color-screening-surface)]'
+    : 'bg-[var(--color-surface)]';
+
+  if (variant === 'year-showcase') {
+    return (
+      <article
+        className={clsx(
+          'group flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border transition-all duration-[var(--duration-ui)]',
+          cardBg,
+          borderColor,
+          isScreeningDark
+            ? 'hover:border-[var(--color-screening-accent)]/60 hover:shadow-[0_14px_32px_-12px_rgba(0,0,0,0.45)]'
+            : 'hover:border-[var(--color-primary)]/50 hover:shadow-[var(--shadow-card-hover)]'
+        )}
+      >
+        <Link
+          to={`/projects/${project.slug}`}
+          className={clsx('relative block overflow-hidden border-b', borderColor)}
+        >
+          <MediaImage
+            src={resolveMediaPosterUrl(resolvedCover)}
+            alt={resolvedCover?.alt_text || project.title}
+            aspectClassName="aspect-video"
+            fallbackLabel={
+              resolvedCover?.provider === 'google_drive'
+                ? 'Google Drive · Xem chi tiết'
+                : 'Chưa có hình ảnh'
+            }
+            imgClassName="transition-transform duration-[var(--duration-reveal)] ease-[var(--ease-out-expo)] group-hover:scale-[1.03]"
+          />
+
+          {/* Top-left role/category badge & top-right featured/media badge */}
+          <div className="pointer-events-none absolute inset-x-3 top-3 flex items-start justify-between gap-2">
+            <span
+              className={clsx(
+                'max-w-[70%] truncate rounded-[var(--radius-sm)] px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] backdrop-blur-sm',
+                isScreeningDark
+                  ? 'bg-[var(--color-screening-bg)]/85 text-[var(--color-screening-accent)] border border-[var(--color-screening-accent)]/30'
+                  : 'bg-[var(--color-primary)]/92 text-[var(--color-on-primary)]'
+              )}
+            >
+              {topLeftBadge}
+            </span>
+
+            {project.is_featured && (
+              <span className="inline-flex shrink-0 items-center gap-1 rounded-[var(--radius-sm)] bg-black/72 px-2 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-amber-300 backdrop-blur-sm">
+                <Star size={11} weight="fill" aria-hidden="true" />
+                <span>Nổi bật</span>
+              </span>
+            )}
+          </div>
+
+          {/* Bottom-right format/ratio indicator */}
+          <div className="pointer-events-none absolute right-3 bottom-3 flex items-center gap-1.5">
+            {isVideo && (
+              <span className="inline-flex items-center gap-1 rounded-[var(--radius-sm)] bg-black/75 px-2 py-0.5 font-mono text-[10px] font-medium text-white backdrop-blur-sm">
+                <Play size={10} weight="fill" aria-hidden="true" />
+                <span>VIDEO</span>
+              </span>
+            )}
+            {galleryCount > 1 && (
+              <span className="inline-flex items-center gap-1 rounded-[var(--radius-sm)] bg-black/75 px-2 py-0.5 font-mono text-[10px] text-white backdrop-blur-sm">
+                <Images size={11} aria-hidden="true" />
+                <span>{galleryCount}</span>
+              </span>
+            )}
+            <span className="rounded-[var(--radius-sm)] bg-black/75 px-2 py-0.5 font-mono text-[10px] font-medium tracking-[0.06em] text-white backdrop-blur-sm">
+              16:9
+            </span>
+          </div>
+        </Link>
+
+        {/* Card Content */}
+        <div className="flex flex-1 flex-col justify-between p-5">
+          <div className="space-y-2">
+            {/* Category + Date row */}
+            <div className="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.08em]">
+              <span className={clsx('truncate', mutedColor)}>
+                {primaryTags || `DỰ ÁN ${indexLabel}`}
+              </span>
+              {monthYear && (
+                <span className={clsx('shrink-0 tabular-nums', mutedColor)}>{monthYear}</span>
+              )}
+            </div>
+
+            {/* Title */}
+            <h3
+              className={clsx(
+                'font-display text-[length:var(--text-h3)] font-bold leading-[1.28] break-words',
+                headingColor
+              )}
+            >
+              <Link
+                to={`/projects/${project.slug}`}
+                className="transition-opacity hover:opacity-80"
+              >
+                {project.title}
+              </Link>
+            </h3>
+
+            {/* Description */}
+            {project.short_description && (
+              <p
+                className={clsx(
+                  'text-[length:var(--text-sm)] leading-[1.58] line-clamp-2',
+                  bodyColor
+                )}
+              >
+                {project.short_description}
+              </p>
+            )}
+          </div>
+
+          {/* Card Footer: Tools / Spec + Detail CTA */}
+          <div
+            className={clsx(
+              'mt-5 flex items-center justify-between gap-3 border-t pt-3.5',
+              borderColor
+            )}
+          >
+            <span className={clsx('truncate font-mono text-[11px]', mutedColor)} title={footerSpec}>
+              {footerSpec}
+            </span>
+            <Link
+              to={`/projects/${project.slug}`}
+              className={clsx(
+                'inline-flex shrink-0 items-center gap-1 text-[length:var(--text-xs)] font-semibold transition-transform group-hover:translate-x-0.5',
+                accentColor
+              )}
+            >
+              <span>Chi tiết</span>
+              <ArrowRight size={14} weight="bold" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </article>
+    );
+  }
 
   if (variant === 'screening-lead') {
     return (

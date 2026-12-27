@@ -130,6 +130,7 @@ export interface Project {
   tags: ProjectTag[];
   start_date?: string | null;
   end_date?: string | null;
+  year?: number;
   external_url?: string | null;
   external_link_label?: string | null;
   is_featured: boolean;
@@ -204,6 +205,31 @@ export interface PortfolioSettings {
   theme_key: ThemeKey;
   color_config: ColorConfig;
   component_config: ComponentConfig;
+}
+
+export interface PublicProjectsPagination {
+  page: number;
+  limit: number;
+  total: number;
+  total_pages: number;
+  has_next: boolean;
+  has_prev: boolean;
+}
+
+export interface AvailableYearSummary {
+  year: number;
+  count: number;
+}
+
+export interface PublicProjectsResponse {
+  items: Project[];
+  pagination: PublicProjectsPagination;
+  filters: {
+    year: number | null;
+    tag: string | null;
+    q: string | null;
+    available_years: AvailableYearSummary[];
+  };
 }
 
 export interface PublicPortfolioPayload {
